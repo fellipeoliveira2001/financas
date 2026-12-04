@@ -1259,21 +1259,51 @@ function renderDividasMes(l) {
 /** it: {linha, num, descricao, valor}. Abre o painel de pagamento (ou desfaz, se já estiver paga). */
 async function acaoPrestacao(it, pago) {  // it: {linha, num, descricao, valor, credor}
   if (!pago) return formPagarPrestacao(it);
-  if (!await confirmar('Desfazer pagamento?', `A prestação ${it.num} de "${it.descricao}" volta a pendente e a despesa lançada ao pagar (se existir) é removida.`, 'Desfazer', true)) return;
+  if (!await confirmar('Desfazer pagamento?', `A prestação ${it.num} de "${it.descricao}" volta a pendente. O lançamento feito ao pagar (na conta ou no cartão) e a linha nas despesas partilhadas, se existirem, são removidos.`, 'Desfazer', true)) return;
   try { const r = await api('desfazerPagamentoPrestacao', it.linha); toast(r.despesaRemovida ? 'Pagamento desfeito e despesa removida.' : 'Prestação voltou a pendente.', 'ok'); sincronizar(); }
   catch (e) { falhou(e); }
 }
 
 function formPagarPrestacao(it) {
-  garantirOpcoes().then(o => abrirForm({titulo:'Pagar prestação', botao:'Confirmar pagamento', campos:[
-    {id:'info', tipo:'info', label:'Prestação', html:`<b>${esc(it.descricao)}</b> · ${esc(it.num)}<br><span class="neg" style="font-size:20px;font-weight:800">${eur(it.valor)}</span>`},
-    {id:'data', label:'Data do pagamento', tipo:'date', valor:hojeISO(), obrigatorio:true},
-    {id:'lancar', label:'Como registar', tipo:'select', valor:/cart[aã]o|visa|mastercard/i.test(it.credor || '') ? 'nao' : 'sim', opcoes:[{v:'sim', t:'Saiu de uma conta (recomendado)'}, {v:'nao', t:'Já registado noutro lado (só marcar como paga)'}]},
-    {id:'conta', label:'Conta de onde saiu o dinheiro', tipo:'select', opcoes:o.contas}],
-    onSubmit: async v => {
-      await api('pagarPrestacao', {linhaDet:it.linha, data:v.data, lancar:v.lancar === 'sim', conta:v.conta});
-      toast(v.lancar === 'sim' ? 'Prestação paga e lançada na conta.' : 'Prestação marcada como paga.', 'ok'); sincronizar();
-    }})).catch(falhou);
+  garantirOpcoes().then(o => {
+    const noCartao = /cart[aã]o|visa|mastercard|klarna|cofidis|oney/i.test(it.credor || '') && o.cartoes.length;
+    const faturas = []; const base = new Date(getAno(), getMes() - 3, 1);
+    for (let i = 0; i < 16; i++) { const d = new Date(base.getFullYear(), base.getMonth() + i, 1); faturas.push({v:valFatura(d.getMonth() + 1, d.getFullYear()), t:MESES[d.getMonth()].substring(0, 3) + '/' + d.getFullYear()}); }
+    const campos = [
+      {id:'info', tipo:'info', label:'Prestação', html:`<b>${esc(it.descricao)}</b> · ${esc(it.num)}<br><span class="neg" style="font-size:20px;font-weight:800">${eur(it.valor)}</span>`},
+      {id:'data', label:'Data do pagamento', tipo:'date', valor:hojeISO(), obrigatorio:true},
+      {id:'modo', label:'Como foi pago', tipo:'select', valor:noCartao ? 'cartao' : 'conta', opcoes:[
+        {v:'conta', t:'Saiu de uma conta'},
+        ...(o.cartoes.length ? [{v:'cartao', t:'Cobrado no cartão de crédito'}] : []),
+        {v:'marcar', t:'Já está registado noutro lado (só marcar como paga)'}]},
+      {id:'conta', label:'Conta de onde saiu o dinheiro', tipo:'select', opcoes:o.contas},
+      {id:'cartao', label:'Cartão', tipo:'select', opcoes:o.cartoes.length ? o.cartoes : ['']},
+      {id:'fatura', label:'Fatura em que foi cobrada', tipo:'select', opcoes:faturas}];
+    if (S.perms.PARTILHADAS_LANCAR) campos.push({id:'partilhar', tipo:'check', label:'Registar também nas despesas partilhadas'},
+      {id:'partilha', label:'Como dividir', tipo:'select', opcoes:[{v:'igual', t:'Dividir 50/50'}, {v:'outro', t:'Despesa do outro titular (100% dele/dela)'}]});
+    abrirForm({titulo:'Pagar prestação', botao:'Confirmar pagamento', campos,
+      aoAbrir: d => {
+        const vis = () => {
+          const m = $('#f_modo', d).value, pc = $('#f_partilhar', d);
+          $('[data-c="conta"]', d).hidden = m !== 'conta';
+          $('[data-c="cartao"]', d).hidden = $('[data-c="fatura"]', d).hidden = m !== 'cartao';
+          if (pc) { $('[data-c="partilhar"]', d).hidden = m === 'marcar'; $('[data-c="partilha"]', d).hidden = m === 'marcar' || !pc.checked; }
+        };
+        const fat = () => {
+          const info = (o.cartoesInfo || []).find(c => c.nome === $('#f_cartao', d).value) || {fech:30, venc:12};
+          const dt = $('#f_data', d).value; if (!dt) return;
+          const v = sugerirFatura(dt, info.fech, info.venc, info.proc), sel = $('#f_fatura', d);
+          if ([...sel.options].some(x => x.value === v)) sel.value = v;
+        };
+        $('#f_modo', d).onchange = vis; const pc = $('#f_partilhar', d); if (pc) pc.onchange = vis;
+        $('#f_data', d).onchange = fat; $('#f_cartao', d).onchange = fat; vis(); fat();
+      },
+      onSubmit: async v => {
+        const part = v.modo !== 'marcar' && v.partilhar === 'sim' ? v.partilha : '';
+        await api('pagarPrestacao', {linhaDet:it.linha, data:v.data, modo:v.modo, conta:v.conta, cartao:v.cartao, fatura:v.fatura || '', partilha:part});
+        toast((v.modo === 'conta' ? 'Prestação paga e lançada na conta.' : v.modo === 'cartao' ? 'Prestação lançada no cartão.' : 'Prestação marcada como paga.') + (part ? ' Também registada nas despesas partilhadas.' : ''), 'ok'); sincronizar();
+      }});
+  }).catch(falhou);
 }
 
 /* =====================================================================
