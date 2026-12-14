@@ -1578,7 +1578,8 @@ function chipMov(m) {
   if (m.tipo === 'transferencia') return '<span class="chip neu chip-tipo">Transferência</span>';
   if (m.tipo === 'ajuste') return '<span class="chip neu chip-tipo">Acerto</span>';
   const r = (m.tipo === 'despesa' || m.tipo === 'cartao') && m.valor < 0 ? '<span class="chip ok chip-tipo">Reembolso</span>' : '';
-  return (m.tipo === 'cartao' ? '<span class="chip neu chip-tipo">Cartão</span>' : '') + r;
+  const p = m.partilha ? '<span class="chip av chip-tipo" title="Também está nas despesas partilhadas">Partilhada</span>' : '';
+  return (m.tipo === 'cartao' ? '<span class="chip neu chip-tipo">Cartão</span>' : '') + r + p;
 }
 
 async function carregarMovimentos() {
@@ -2576,7 +2577,7 @@ document.addEventListener('click', e => {
   if (t.closest('[data-acnovo]')) return formAcerto();
   if ((b = t.closest('[data-ped]'))) { const [k, i] = b.dataset.ped.split(':'); return formPartilhada(S.partLista[k][+i]); }
   if ((b = t.closest('[data-pdel]'))) { const [k, i] = b.dataset.pdel.split(':'), x = S.partLista[k][+i];
-    return confirmar('Eliminar lançamento?', `"${x.desc}" de ${eur(Math.abs(x.valor))} será removido.`, 'Eliminar', true).then(ok => ok && api('excluirPartilhada', x.id).then(() => { toast('Lançamento eliminado.', 'ok'); carregarPartilhadas(S.partRef); }).catch(falhou)); }
+    return confirmar('Eliminar lançamento?', `"${x.desc}" de ${eur(Math.abs(x.valor))} será removido.`, 'Eliminar', true).then(ok => ok && api('excluirPartilhada', x.id).then(r => { S.frescoAte = Date.now() + 8000; S.cacheAba = {}; toast(r && r.jaApagada ? 'Este lançamento já tinha sido apagado na folha. Lista atualizada.' : 'Lançamento eliminado.', 'ok'); carregarPartilhadas(S.partRef); }).catch(falhou)); }
   if ((b = t.closest('[data-acdel]'))) { const x = S.part.acertos[+b.dataset.acdel];
     return confirmar('Eliminar acerto?', `${x.de} → ${x.para} · ${eur(x.valor)}`, 'Eliminar', true).then(ok => ok && api('excluirAcerto', x.id).then(() => { toast('Acerto eliminado.', 'ok'); carregarPartilhadas(S.partRef); }).catch(falhou)); }
   if (t.closest('#pm-ant') || t.closest('#pm-seg')) { const d = S.part, i = d.meses.findIndex(m => m.ref === d.ref) + (t.closest('#pm-ant') ? -1 : 1); if (d.meses[i]) carregarPartilhadas(d.meses[i].ref); }
