@@ -358,7 +358,7 @@ body:not(.p-DEFINICOES) :is(#btn-teste-notif){display:none!important}
 .matriz-ac input[type=checkbox]{width:17px;height:17px;cursor:pointer;accent-color:var(--primary)}
 .matriz-ac input:disabled{cursor:not-allowed;opacity:.5}
 .part-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
-.part-top select{min-width:190px}
+.part-top select{min-width:190px;padding:8px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font-weight:600}
 .part-top .esp{flex:1}
 
 .hero-ac{border-left:4px solid var(--primary);display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
@@ -484,7 +484,128 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline-offset:0
 @media(max-width:560px){.pf-cen{grid-template-columns:1fr}.pf-score{width:92px;height:92px}}
 @media(max-width:560px){.topbar h1{font-size:17px}}
 
+/* ================= ESTILO "VIDRO" (inspirado no macOS / visionOS) =================
+   Camada opcional por cima do estilo clássico: só se aplica com <html data-estilo="vidro">.
+   O utilizador escolhe em "A minha conta › Aparência" (guardado neste dispositivo). */
+
+.ap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.ap-op{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:12px;border-radius:14px;border:1.5px solid var(--border);background:var(--surface-2);cursor:pointer;color:var(--text);transition:border-color .15s,transform .12s}
+.ap-op:active{transform:scale(.98)}.ap-op.on{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+.ap-prev{display:flex;gap:6px;width:100%;height:56px;padding:8px;border-radius:10px;margin-bottom:6px}
+.ap-prev i{flex:1;border-radius:7px}
+.ap-vidro{background:radial-gradient(120px 60px at 10% 0,#c4b5fd,transparent),radial-gradient(120px 60px at 100% 100%,#93c5fd,transparent),#eef0f7}
+.ap-vidro i{background:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.9);box-shadow:0 4px 10px rgba(60,30,140,.12)}
+.ap-classico{background:#f4f5fa}.ap-classico i{background:#fff;border:1px solid #e4e7f0}
+:root[data-estilo="vidro"]{
+  --bg:#eef0f7;--bg-blur:rgba(246,247,252,.62);--surface:rgba(255,255,255,.66);--surface-2:rgba(255,255,255,.5);--border:rgba(255,255,255,.75);
+  --linha:rgba(60,60,90,.10);--text:#1d1d1f;--muted:#6e6e80;
+  --primary:#7c3aed;--primary-600:#6d28d9;--primary-soft:rgba(124,58,237,.12);
+  --success:#1fa45a;--danger:#e5384b;--warn:#d98a00;
+  --sidebar:rgba(20,17,36,.9);--sidebar-text:#b8b5cc;--sidebar-hover:rgba(255,255,255,.08);
+  --shadow:0 1px 1px rgba(255,255,255,.7) inset,0 8px 24px rgba(40,30,90,.08),0 1px 2px rgba(40,30,90,.06);
+  --shadow-lg:0 30px 60px rgba(30,20,70,.22);--radius:18px;
+  --vidro:blur(22px) saturate(180%);
+}
+:root[data-estilo="vidro"][data-tema="escuro"]{
+  --bg:#07070d;--bg-blur:rgba(14,13,24,.55);--surface:rgba(30,28,48,.55);--surface-2:rgba(255,255,255,.05);--border:rgba(255,255,255,.09);
+  --linha:rgba(255,255,255,.07);--text:#f5f5f7;--muted:#9d9ab3;
+  --primary:#a78bfa;--primary-600:#8b5cf6;--primary-soft:rgba(167,139,250,.16);--on-primary:#fff;
+  --sidebar:rgba(12,11,22,.6);--sidebar-hover:rgba(255,255,255,.07);
+  --shadow:0 1px 0 rgba(255,255,255,.06) inset,0 10px 30px rgba(0,0,0,.45);--shadow-lg:0 30px 70px rgba(0,0,0,.7);
+}
+/* fundo com luz difusa */
+:root[data-estilo="vidro"] body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Inter','Segoe UI',system-ui,sans-serif;letter-spacing:-.005em;
+  background:radial-gradient(900px 600px at 8% -10%,rgba(167,139,250,.35),transparent 60%),radial-gradient(800px 600px at 105% 10%,rgba(96,165,250,.28),transparent 60%),
+  radial-gradient(900px 700px at 60% 115%,rgba(244,114,182,.18),transparent 60%),var(--bg);background-attachment:fixed}
+:root[data-estilo="vidro"][data-tema="escuro"] body{background:radial-gradient(900px 600px at 8% -10%,rgba(124,58,237,.32),transparent 60%),radial-gradient(800px 600px at 105% 10%,rgba(37,99,235,.22),transparent 60%),
+  radial-gradient(900px 700px at 60% 115%,rgba(219,39,119,.14),transparent 60%),var(--bg);background-attachment:fixed}
+/* superfícies de vidro */
+:root[data-estilo="vidro"] .card,:root[data-estilo="vidro"] .periodo,:root[data-estilo="vidro"] .user,:root[data-estilo="vidro"] .ib.solo,:root[data-estilo="vidro"] .abas,:root[data-estilo="vidro"] .seg{
+  background:var(--surface);-webkit-backdrop-filter:var(--vidro);backdrop-filter:var(--vidro);border:1px solid var(--border);box-shadow:var(--shadow)}
+:root[data-estilo="vidro"] .card{border-radius:var(--radius)}
+:root[data-estilo="vidro"] .topbar{background:var(--bg-blur);-webkit-backdrop-filter:var(--vidro);backdrop-filter:var(--vidro);border-bottom:1px solid var(--linha)}
+:root[data-estilo="vidro"] .sidebar{background:var(--sidebar);-webkit-backdrop-filter:blur(30px) saturate(160%);backdrop-filter:blur(30px) saturate(160%);border-right:1px solid rgba(255,255,255,.06)}
+:root[data-estilo="vidro"] .sidebar .logo{border-bottom-color:rgba(255,255,255,.08)}
+:root[data-estilo="vidro"] .nav{border-radius:10px;transition:background .15s,color .15s}
+:root[data-estilo="vidro"] .nav.ativo{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.06));box-shadow:0 1px 0 rgba(255,255,255,.12) inset;color:#fff}
+:root[data-estilo="vidro"] .nav.ativo .ico{color:#c4b5fd}
+/* linhas e tabelas mais leves */
+:root[data-estilo="vidro"] th{border-bottom-color:var(--linha);font-weight:600;letter-spacing:.06em}
+:root[data-estilo="vidro"] td,:root[data-estilo="vidro"] .leg,:root[data-estilo="vidro"] .pc-l,:root[data-estilo="vidro"] .card-h{border-color:var(--linha)}
+:root[data-estilo="vidro"] tbody tr{transition:background .12s}
+:root[data-estilo="vidro"] tbody tr:hover{background:var(--primary-soft)}
+:root[data-estilo="vidro"] tfoot td,:root[data-estilo="vidro"] tr.grp td{background:var(--surface-2)}
+/* botões ao estilo macOS: gradiente subtil, brilho interior, carregar = encolher */
+:root[data-estilo="vidro"] .btn,:root[data-estilo="vidro"] .btn-novo,:root[data-estilo="vidro"] .fab,:root[data-estilo="vidro"] .ib,:root[data-estilo="vidro"] .acao,:root[data-estilo="vidro"] .abas button,:root[data-estilo="vidro"] .seg-b{
+  transition:transform .12s ease,background .15s,box-shadow .15s,border-color .15s,color .15s}
+:root[data-estilo="vidro"] .btn:active,:root[data-estilo="vidro"] .btn-novo:active,:root[data-estilo="vidro"] .fab:active,:root[data-estilo="vidro"] .ib:active,:root[data-estilo="vidro"] .acao:active{transform:scale(.96)}
+:root[data-estilo="vidro"] .btn{border-radius:11px;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.62));border:1px solid rgba(0,0,0,.08);
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 1px 2px rgba(0,0,0,.08);color:var(--text);font-weight:600}
+:root[data-estilo="vidro"][data-tema="escuro"] .btn{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.05));border-color:rgba(255,255,255,.1);box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 1px 2px rgba(0,0,0,.4)}
+:root[data-estilo="vidro"] .btn:hover{border-color:rgba(124,58,237,.45)}
+:root[data-estilo="vidro"] .btn.pri,:root[data-estilo="vidro"] .btn-novo,:root[data-estilo="vidro"] .fab{background:linear-gradient(180deg,#9b6bff 0%,#7c3aed 55%,#6d28d9 100%);color:#fff;border:1px solid rgba(80,20,160,.55);
+  box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 6px 16px rgba(124,58,237,.35)}
+:root[data-estilo="vidro"] .btn.pri:hover,:root[data-estilo="vidro"] .btn-novo:hover{filter:brightness(1.06);background:linear-gradient(180deg,#9b6bff 0%,#7c3aed 55%,#6d28d9 100%)}
+:root[data-estilo="vidro"] .btn.ok{background:linear-gradient(180deg,#34c76f,#1fa45a);border-color:rgba(10,90,40,.5);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 6px 14px rgba(31,164,90,.3)}
+:root[data-estilo="vidro"] .btn-novo{border-radius:14px}
+:root[data-estilo="vidro"] .ib,:root[data-estilo="vidro"] .acao{border-radius:10px}
+:root[data-estilo="vidro"] .ib:hover,:root[data-estilo="vidro"] .acao:hover{background:var(--primary-soft)}
+/* controlo segmentado (abas) */
+:root[data-estilo="vidro"] .abas{border-radius:12px;padding:3px}
+:root[data-estilo="vidro"] .abas button.ativo,:root[data-estilo="vidro"] .seg-b.on,:root[data-estilo="vidro"] .seg-b.ativo{background:linear-gradient(180deg,#fff,rgba(255,255,255,.85));color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.12),0 0 0 .5px rgba(0,0,0,.05)}
+:root[data-estilo="vidro"][data-tema="escuro"] .abas button.ativo,:root[data-estilo="vidro"][data-tema="escuro"] .seg-b.on,:root[data-estilo="vidro"][data-tema="escuro"] .seg-b.ativo{background:rgba(255,255,255,.16);color:#fff}
+/* campos */
+:root[data-estilo="vidro"] .filtros input,:root[data-estilo="vidro"] .filtros select,:root[data-estilo="vidro"] .campo input,:root[data-estilo="vidro"] .campo select,:root[data-estilo="vidro"] .campo textarea,:root[data-estilo="vidro"] .fat-nav select{
+  background:var(--surface-2);border:1px solid var(--linha);border-radius:11px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:border-color .15s,box-shadow .15s}
+:root[data-estilo="vidro"] .filtros input:focus,:root[data-estilo="vidro"] .campo input:focus,:root[data-estilo="vidro"] .campo select:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(124,58,237,.2)}
+:root[data-estilo="vidro"] select option{background:#fff;color:#1d1d1f}
+:root[data-estilo="vidro"][data-tema="escuro"] select option{background:#1e1c30;color:#f5f5f7}
+/* painel lateral (formulários) e sobreposição */
+:root[data-estilo="vidro"] .overlay{background:rgba(10,8,25,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+:root[data-estilo="vidro"] .drawer{background:rgba(250,250,253,.78);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);border-left:1px solid var(--border);
+  transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+:root[data-estilo="vidro"][data-tema="escuro"] .drawer{background:rgba(22,20,36,.78)}
+:root[data-estilo="vidro"] .drawer header,:root[data-estilo="vidro"] .drawer footer{border-color:var(--linha)}
+/* barras de progresso, chips, avisos */
+:root[data-estilo="vidro"] .prog{background:rgba(120,120,150,.15);border:0;height:8px}
+:root[data-estilo="vidro"] .prog>i{background:linear-gradient(90deg,#a78bfa,#7c3aed)}
+:root[data-estilo="vidro"] .prog.ok>i{background:linear-gradient(90deg,#4ade80,#1fa45a)}
+:root[data-estilo="vidro"] .prog.av>i{background:linear-gradient(90deg,#fbbf24,#d98a00)}
+:root[data-estilo="vidro"] .prog.mau>i{background:linear-gradient(90deg,#fb7185,#e5384b)}
+:root[data-estilo="vidro"] .chip{font-weight:600;letter-spacing:.01em}
+:root[data-estilo="vidro"] .toast{border-radius:14px;-webkit-backdrop-filter:var(--vidro);backdrop-filter:var(--vidro);background:rgba(29,29,31,.82);color:#fff}
+:root[data-estilo="vidro"] .toast.ok-t{background:rgba(31,164,90,.88)}:root[data-estilo="vidro"] .toast.erro-t{background:rgba(229,56,75,.9)}
+/* cartões clicáveis sobem ligeiramente */
+:root[data-estilo="vidro"] .rel-card:hover,:root[data-estilo="vidro"] .add-card:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(60,30,140,.14)}
+:root[data-estilo="vidro"] .add-card{border:1.5px dashed rgba(124,58,237,.35);background:rgba(255,255,255,.25)}
+/* números com o peso do macOS */
+:root[data-estilo="vidro"] .kpi-v,:root[data-estilo="vidro"] .bl-v,:root[data-estilo="vidro"] .pc-v{font-weight:700;letter-spacing:-.03em}
+:root[data-estilo="vidro"] .kpi-t,:root[data-estilo="vidro"] .bl-t{font-weight:600;letter-spacing:.07em}
+/* login */
+:root[data-estilo="vidro"] #login{background:radial-gradient(700px 500px at 20% 10%,rgba(167,139,250,.55),transparent 60%),radial-gradient(700px 500px at 90% 90%,rgba(96,165,250,.45),transparent 60%),#0d0b1a}
+:root[data-estilo="vidro"] .login-card{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);border:1px solid rgba(255,255,255,.6);border-radius:24px}
+:root[data-estilo="vidro"][data-tema="escuro"] .login-card{background:rgba(28,26,44,.7);border-color:rgba(255,255,255,.1)}
+/* telemóvel: barra de baixo em vidro, como no iOS */
+@media(max-width:900px){
+  :root[data-estilo="vidro"] .bottom-nav{background:var(--bg-blur);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border-top:1px solid var(--linha)}
+  :root[data-estilo="vidro"] .card{border-radius:18px}
+}
+/* blocos com faixa de cor: manter a faixa por cima do vidro */
+:root[data-estilo="vidro"] .bloco{border-top-width:3px}
+:root[data-estilo="vidro"] .bloco.b-casa{border-top-color:#3b82f6}:root[data-estilo="vidro"] .bloco.b-comp{border-top-color:#22c55e}:root[data-estilo="vidro"] .bloco.b-prest{border-top-color:#f59e0b}
+:root[data-estilo="vidro"] .valor-box input,:root[data-estilo="vidro"] .campo .valor-box input{background:transparent;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+:root[data-estilo="vidro"] .valor-box input::-webkit-inner-spin-button,:root[data-estilo="vidro"] .valor-box input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+@media (prefers-reduced-transparency:reduce){:root[data-estilo="vidro"]{--surface:#fff;--vidro:none}:root[data-estilo="vidro"][data-tema="escuro"]{--surface:#1b1930}}
+
+#a-atualizar{position:fixed;top:14px;left:50%;transform:translate(-50%,-30px);opacity:0;pointer-events:none;z-index:160;display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;
+  background:rgba(29,29,31,.82);color:#fff;font-size:12.5px;font-weight:600;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 8px 24px rgba(0,0,0,.18);transition:transform .25s cubic-bezier(.2,.8,.2,1),opacity .2s}
+#a-atualizar.on{opacity:1;transform:translate(-50%,0)}
+#a-atualizar .gira{width:12px;height:12px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;animation:gira .8s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.content.a-atualizar{opacity:.82;transition:opacity .2s}
+@media(max-width:900px){#a-atualizar{top:calc(10px + env(safe-area-inset-top))}}
 </style>
+<script>try{document.documentElement.dataset.estilo=localStorage.getItem('pf_estilo')||'vidro';}catch(e){document.documentElement.dataset.estilo='vidro';}</script>
 </head>
 <body>
 
@@ -677,7 +798,7 @@ if (MODO_PWA) {
       if (fn === 'withSuccessHandler') return f => { ok = f; return o2; };
       if (fn === 'withFailureHandler') return f => { ko = f; return o2; };
       return (...args) => {
-        fetch(apiUrl(), {method:'POST', body:JSON.stringify({fn, args})})
+        fetch(apiUrl(), {method:'POST', body:JSON.stringify({fn, args, app:location.origin + location.pathname, fresco:(typeof S !== 'undefined' && S.frescoAte > Date.now()) || undefined})})
           .then(r => r.json())
           .then(j => j && j.err ? ko(new Error(j.err)) : ok(j ? j.ok : null))
           .catch(() => ko(new Error('Sem ligação ao servidor. Verifique a internet e tente de novo.')));
@@ -744,6 +865,7 @@ function api(fn, ...args) {
 const falhou = e => { if (!/Sessão expirada|^Cancelado$/i.test(e.message)) toast(e.message, 'erro'); };
 
 function toast(msg, tipo) {
+  if (tipo === 'ok') emFundo();
   const el = document.createElement('div');
   el.className = 'toast' + (tipo === 'erro' ? ' erro-t' : tipo === 'ok' ? ' ok-t' : '');
   el.textContent = msg;
@@ -766,7 +888,16 @@ function confirmar(titulo, texto, botao = 'Confirmar', perigo = false) {
   });
 }
 
-function skeleton(el, n = 1, h) { el.innerHTML = Array(n).fill(`<div class="skeleton" ${h ? `style="min-height:${h}px"` : ''}></div>`).join(''); }
+function skeleton(el, n = 1, h) {
+  /* Atualização em segundo plano (logo a seguir a gravar): mantém o que já está no ecrã e só troca quando chegam os dados novos. */
+  if ((S.emFundoAte || 0) > Date.now() && el.children.length && !el.querySelector(':scope > .skeleton')) {
+    S.pendFundo = (S.pendFundo || 0) + 1; indicadorAtualizar(true);
+    let feito = false; const fim = () => { if (feito) return; feito = true; mo.disconnect(); clearTimeout(t); S.pendFundo = Math.max(0, S.pendFundo - 1); if (!S.pendFundo) indicadorAtualizar(false); };
+    const mo = new MutationObserver(fim), t = setTimeout(fim, 15000);
+    mo.observe(el, {childList:true});
+    return;
+  }
+  el.innerHTML = Array(n).fill(`<div class="skeleton" ${h ? `style="min-height:${h}px"` : ''}></div>`).join(''); }
 function vazio(titulo, texto) { return `<div class="vazio"><b>${esc(titulo)}</b>${esc(texto || '')}</div>`; }
 
 /* ---------- gráficos ---------- */
@@ -790,6 +921,15 @@ function aplicarTema(t) {
   document.documentElement.dataset.tema = t;
   const u = $('#ico-tema use'); if (u) u.setAttribute('href', t === 'escuro' ? '#i-sol' : '#i-lua');
   gravarLocal('pf_tema', t);
+}
+/* estilo visual (Vidro = moderno, inspirado no macOS; Clássico = o anterior). Fica guardado neste dispositivo. */
+function aplicarEstilo(e) { document.documentElement.dataset.estilo = e === 'classico' ? 'classico' : 'vidro'; gravarLocal('pf_estilo', document.documentElement.dataset.estilo); }
+function secContaAparencia() {
+  const e = document.documentElement.dataset.estilo || 'vidro', t = document.documentElement.dataset.tema || 'claro';
+  const op = (k, tit, sub) => `<button class="ap-op ${e === k ? 'on' : ''}" data-estilo="${k}"><span class="ap-prev ap-${k}"><i></i><i></i><i></i></span><b>${tit}</b><span class="muted mini">${sub}</span></button>`;
+  return `<div class="card sec" style="--sc:#0ea5e9"><h3>Aparência</h3>
+    <div class="ap-grid">${op('vidro', 'Moderno (vidro)', 'Transparências e botões ao estilo macOS')}${op('classico', 'Clássico', 'Cores sólidas, mais contraste')}</div>
+    <p class="muted mini" style="margin:10px 0 0">Tema atual: <b>${t === 'escuro' ? 'escuro' : 'claro'}</b> (muda no ícone ${t === 'escuro' ? 'do sol' : 'da lua'}, no topo). A escolha fica guardada neste dispositivo.</p></div>`;
 }
 function alternarTema() {
   aplicarTema(document.documentElement.dataset.tema === 'escuro' ? 'claro' : 'escuro');
@@ -899,26 +1039,38 @@ function irPara(aba) {
   S.cacheAba[aba] = {k, v:S.versao || 0, t:Date.now()};
 }
 function carregarAba(aba) {
-  if (aba === 'dashboard') carregarDashboard();
-  else if (aba === 'contas') carregarContas();
-  else if (aba === 'movimentos') carregarMovimentos();
-  else if (aba === 'cartoes') S.cartaoSel ? carregarDetalheCartao() : carregarCartoes();
-  else if (aba === 'relatorios') S.relAtual ? renderRelatorio() : desenharHubRelatorios();
-  else if (aba === 'anual') carregarAnual();
-  else if (aba === 'definicoes') carregarDefinicoes();
-  else if (aba === 'partilhadas') carregarPartilhadas();
-  else if (aba === 'objetivos') carregarObjetivos();
-  else if (aba === 'perfil') carregarPerfil();
-  else if (aba === 'fecho') iniciarFecho();
-  else if (aba === 'importar') iniciarImportar();
-  else if (aba === 'conta') carregarConta();
+  if (aba === 'dashboard') return carregarDashboard();
+  else if (aba === 'contas') return carregarContas();
+  else if (aba === 'movimentos') return carregarMovimentos();
+  else if (aba === 'cartoes') return S.cartaoSel ? carregarDetalheCartao() : carregarCartoes();
+  else if (aba === 'relatorios') return S.relAtual ? renderRelatorio() : desenharHubRelatorios();
+  else if (aba === 'anual') return carregarAnual();
+  else if (aba === 'definicoes') return carregarDefinicoes();
+  else if (aba === 'partilhadas') return carregarPartilhadas();
+  else if (aba === 'objetivos') return carregarObjetivos();
+  else if (aba === 'perfil') return carregarPerfil();
+  else if (aba === 'fecho') return iniciarFecho();
+  else if (aba === 'importar') return iniciarImportar();
+  else if (aba === 'conta') return carregarConta();
 }
-function sincronizar() {
+/* Atualização em segundo plano: depois de gravar, o ecrã fica como está (sem "esqueleto" de carregamento)
+   e só troca os números quando chegam os novos. No topo aparece "A atualizar…". */
+function indicadorAtualizar(on) {
+  let el = $('#a-atualizar');
+  if (!el) { el = document.createElement('div'); el.id = 'a-atualizar'; el.innerHTML = '<span class="gira"></span>A atualizar…'; document.body.appendChild(el); }
+  el.classList.toggle('on', !!on);
+  const c = $('.content'); if (c) c.classList.toggle('a-atualizar', !!on);
+}
+function sincronizar(opc) {
   S.cacheAba = {};
+  if (!(opc && opc.completo)) emFundo();
   if (S.cartaoSel) return carregarDetalheCartao();
-  carregarAba(S.aba);
+  const p = carregarAba(S.aba);
   S.cacheAba[S.aba] = {k:getAno() + '-' + getMes(), v:S.versao || 0, t:Date.now()};
+  return p;
 }
+/** O próximo carregamento (nos 2 segundos seguintes) é feito em segundo plano. */
+function emFundo() { S.emFundoAte = Date.now() + 2000; }
 function mudarMes(delta) {
   const d = new Date(getAno(), getMes() - 1 + delta, 1);
   const anoMin = parseInt($('#f-ano').options[0].value, 10), anoMax = parseInt($('#f-ano').options[$('#f-ano').options.length - 1].value, 10);
@@ -929,7 +1081,7 @@ function mudarMes(delta) {
 /** O utilizador escolheu outro mês/ano no topo: no detalhe do cartão, passa a ver a fatura desse período. */
 function mudouPeriodo() {
   S.cartaoRef = {mes:getMes(), ano:getAno()};
-  sincronizar();
+  sincronizar({completo:true});
 }
 function catMae(nome) {
   if (!nome) return '';
@@ -1054,6 +1206,39 @@ function abrirMenuMais(ancora) {
 
 /* ---------- transações ---------- */
 function valFatura(m, a) { return m + '/' + a; }
+/* ---------- Mês da partilha ----------
+ * As despesas de um mês dividem-se no mês seguinte (compras de novembro → divisão de dezembro).
+ * Despesa de conta: mês da data + 1. Cartão: mês da fatura. O utilizador pode sempre escolher outro. */
+function refMais(ref, k) { const [a, m] = ref.split('-').map(Number), d = new Date(a, m - 1 + k, 1); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }
+function refHoje() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'); }
+function refDeData(iso) { return iso ? refMais(iso.slice(0, 7), 1) : ''; }
+function refFaturaPart(v) { const m = String(v || '').match(/^(\d{1,2})\/(\d{4})$/); return m ? m[2] + '-' + m[1].padStart(2, '0') : ''; }
+function rotRef(ref) { const [a, m] = ref.split('-').map(Number); return MESES[m - 1] + '/' + a; }
+function campoMesPartilha() {
+  const h = refHoje(), op = [];
+  for (let k = -6; k <= 12; k++) { const r = refMais(h, k); op.push({v:r, t:rotRef(r)}); }
+  return {id:'refPart', label:'Mês da partilha (em que mês se divide)', tipo:'select', opcoes:op, valor:refMais(h, 1)};
+}
+/** Liga o campo "Mês da partilha": segue a sugestão automática até o utilizador o mudar à mão, e avisa se o mês já está a ser dividido. */
+function ligarMesPartilha(d, sugestao, visivel) {
+  const sel = $('#f_refPart', d), cx = $('[data-c="refPart"]', d); if (!sel) return () => {};
+  let manual = false, nota = $('.nota-ref', cx);
+  if (!nota) { nota = document.createElement('div'); nota.className = 'muted nota-ref'; nota.style.cssText = 'font-size:12px;margin-top:6px'; cx.appendChild(nota); }
+  const pintar = () => {
+    const r = sel.value, sug = sugestao(), h = refHoje();
+    nota.innerHTML = (r <= h ? `<span class="neg">⚠ ${esc(rotRef(r))} já está a ser dividido (ou já fechou). Confirme se é mesmo este mês.</span> ` : '')
+      + (sug && sug !== r ? `Sugestão automática: <b>${esc(rotRef(sug))}</b>.` : sug ? 'Escolhido automaticamente pela data / fatura. Pode mudar.' : '');
+  };
+  const atualizar = () => {
+    if (!manual) { const sug = sugestao(); if (sug && ![...sel.options].some(o => o.value === sug)) sel.add(new Option(rotRef(sug), sug)); if (sug) sel.value = sug; }
+    cx.hidden = !visivel(); pintar();
+  };
+  sel.addEventListener('change', () => { manual = true; pintar(); });
+  ['#f_data', '#f_fatura', '#f_conta', '#f_cartao', '#f_modo', '#f_partilhar'].forEach(q => { const e = $(q, d); if (e) e.addEventListener('change', () => setTimeout(atualizar, 0)); });
+  atualizar();
+  return atualizar;
+}
+
 function sugerirFatura(dataISO, fech, venc, proc) {
   const [a, m, di] = dataISO.split('-').map(Number);
   let mc = di <= Math.max(0, fech - (proc || 0)) ? m : m + 1;           // mês em que a fatura fecha
@@ -1083,11 +1268,12 @@ async function formTransacao(tipo, cartaoPre) {
     campos.push({id:'parcelas', label:'Nº de prestações (1 = pagamento único)', tipo:'number', valor:1, min:1, max:60});
   }
   if (S.perms.PARTILHADAS_LANCAR && !ehRec && (ehCartao || tipo === ABA_DESP)) campos.push({id:'partilhar', tipo:'check', label:'Registar também nas despesas partilhadas (não preciso de lançar duas vezes)'},
-    {id:'partilha', label:'Como dividir', tipo:'select', opcoes:[{v:'igual', t:'Dividir 50/50'}, {v:'outro', t:'Despesa do outro titular (100% dele/dela)'}]});
+    {id:'partilha', label:'Como dividir', tipo:'select', opcoes:[{v:'igual', t:'Dividir 50/50'}, {v:'outro', t:'Despesa do outro titular (100% dele/dela)'}, {v:'conjunta', t:'Coisas da casa: a conta conjunta reembolsa-me (100%)'}]}, campoMesPartilha());
   campos.push({id:'codigo', label:'Código (opcional)', placeholder:''});
   abrirForm({titulo, campos, botao:'Concluir',
     aoAbrir: d => {
       const pc = $('#f_partilhar', d); if (pc) { const vp = () => { $('[data-c="partilha"]', d).hidden = !pc.checked; }; pc.onchange = vp; vp(); }
+      if (pc) ligarMesPartilha(d, () => ehCartao ? refFaturaPart(($('#f_fatura', d) || {}).value) : refDeData($('#f_data', d).value), () => pc.checked);
       if (!ehCartao) return;
       const atualizar = () => {
         const info = o.cartoesInfo.find(c => c.nome === $('#f_conta', d).value) || {fech:30, venc:12};
@@ -1102,7 +1288,7 @@ async function formTransacao(tipo, cartaoPre) {
     onSubmit: async v => {
       const n = parseInt(v.parcelas, 10) || 1;
       await api('salvarTransacao', {tipo, data:v.data, codigo:v.codigo || '', descricao:v.descricao || 'Sem descrição', categoria:v.categoria, conta:v.conta,
-        valor:parseFloat(v.valor) || 0, fatura:v.fatura || '', reembolso:v.reembolso === 'sim', parcelas:n, partilha:v.partilhar === 'sim' ? v.partilha : ''});
+        valor:parseFloat(v.valor) || 0, fatura:v.fatura || '', reembolso:v.reembolso === 'sim', parcelas:n, partilha:v.partilhar === 'sim' ? v.partilha : '', refPart:v.partilhar === 'sim' ? v.refPart : ''});
       toast((n > 1 && v.reembolso !== 'sim' ? `Compra dividida em ${n} prestações.` : v.reembolso === 'sim' ? 'Reembolso registado.' : 'Lançamento guardado.') + (v.partilhar === 'sim' ? ' Também registado nas despesas partilhadas.' : ''), 'ok'); sincronizar();
     }});
 }
@@ -1126,7 +1312,7 @@ async function formEditarTransacao(item) {
   if (item.partilha) campos.unshift({id:'infop', tipo:'info', html:'<span class="chip av">Partilhada</span> <span class="muted">Alterar o valor aqui atualiza também as despesas partilhadas.</span>'});
   else if (S.perms.PARTILHADAS_LANCAR && !ehRec && (ehCartao || item.tipoAba === ABA_DESP)) {
     campos.push({id:'partilhar', tipo:'check', label:'Registar também nas despesas partilhadas'},
-      {id:'partilha', label:'Como dividir', tipo:'select', opcoes:[{v:'igual', t:'Dividir 50/50'}, {v:'outro', t:'Despesa do outro titular (100% dele/dela)'}]});
+      {id:'partilha', label:'Como dividir', tipo:'select', opcoes:[{v:'igual', t:'Dividir 50/50'}, {v:'outro', t:'Despesa do outro titular (100% dele/dela)'}, {v:'conjunta', t:'Coisas da casa: a conta conjunta reembolsa-me (100%)'}]}, campoMesPartilha());
     if (ehParc) campos.push({id:'partTodas', tipo:'check', label:'Aplicar a todas as prestações desta compra', valor:'sim'});
   }
   abrirForm({titulo:'Editar lançamento', campos, botao:'Guardar alterações',
@@ -1134,11 +1320,12 @@ async function formEditarTransacao(item) {
       const pc = $('#f_partilhar', d); if (!pc) return;
       const vp = () => { $('[data-c="partilha"]', d).hidden = !pc.checked; const pt = $('[data-c="partTodas"]', d); if (pt) pt.hidden = !pc.checked; };
       pc.onchange = vp; vp();
+      ligarMesPartilha(d, () => ehCartao && $('#f_fatura', d) ? refFaturaPart($('#f_fatura', d).value) : refDeData($('#f_data', d).value), () => pc.checked);
     },
     onSubmit: async v => {
       await api('atualizarTransacao', {tipoAba:item.tipoAba, idLinha:item.idLinha, descOriginal:item.descricao === 'Sem descrição' ? '' : item.descricao,
-        valor:parseFloat(v.valor) || 0, reembolso:v.reembolso === 'sim', data:v.data, descricao:v.descricao, categoria:v.categoria, conta:v.conta || '', fatura:v.fatura || '', partilha:v.partilhar === 'sim' ? v.partilha : '', partilhaTodas:v.partilhar === 'sim' && v.partTodas === 'sim'});
-      toast('Lançamento atualizado.' + (v.partilhar === 'sim' ? ' Também registado nas despesas partilhadas.' : ''), 'ok'); sincronizar(); if (v.partilhar === 'sim') S.part = null;
+        valor:parseFloat(v.valor) || 0, reembolso:v.reembolso === 'sim', data:v.data, descricao:v.descricao, categoria:v.categoria, conta:v.conta || '', fatura:v.fatura || '', partilha:v.partilhar === 'sim' ? v.partilha : '', partilhaTodas:v.partilhar === 'sim' && v.partTodas === 'sim', refPart:v.partilhar === 'sim' ? v.refPart : ''});
+      toast('Lançamento atualizado.' + (v.partilhar === 'sim' ? ` Também registado nas despesas partilhadas (${rotRef(v.refPart)}).` : ''), 'ok'); sincronizar(); if (v.partilhar === 'sim') S.part = null;
     }});
 }
 
@@ -1280,7 +1467,7 @@ function formPagarPrestacao(it) {
       {id:'cartao', label:'Cartão', tipo:'select', opcoes:o.cartoes.length ? o.cartoes : ['']},
       {id:'fatura', label:'Fatura em que foi cobrada', tipo:'select', opcoes:faturas}];
     if (S.perms.PARTILHADAS_LANCAR) campos.push({id:'partilhar', tipo:'check', label:'Registar também nas despesas partilhadas'},
-      {id:'partilha', label:'Como dividir', tipo:'select', opcoes:[{v:'igual', t:'Dividir 50/50'}, {v:'outro', t:'Despesa do outro titular (100% dele/dela)'}]});
+      {id:'partilha', label:'Como dividir', tipo:'select', opcoes:[{v:'igual', t:'Dividir 50/50'}, {v:'outro', t:'Despesa do outro titular (100% dele/dela)'}, {v:'conjunta', t:'Coisas da casa: a conta conjunta reembolsa-me (100%)'}]}, campoMesPartilha());
     abrirForm({titulo:'Pagar prestação', botao:'Confirmar pagamento', campos,
       aoAbrir: d => {
         const vis = () => {
@@ -1297,10 +1484,11 @@ function formPagarPrestacao(it) {
         };
         $('#f_modo', d).onchange = vis; const pc = $('#f_partilhar', d); if (pc) pc.onchange = vis;
         $('#f_data', d).onchange = fat; $('#f_cartao', d).onchange = fat; vis(); fat();
+        if (pc) ligarMesPartilha(d, () => $('#f_modo', d).value === 'cartao' ? refFaturaPart($('#f_fatura', d).value) : refDeData($('#f_data', d).value), () => $('#f_modo', d).value !== 'marcar' && pc.checked);
       },
       onSubmit: async v => {
         const part = v.modo !== 'marcar' && v.partilhar === 'sim' ? v.partilha : '';
-        await api('pagarPrestacao', {linhaDet:it.linha, data:v.data, modo:v.modo, conta:v.conta, cartao:v.cartao, fatura:v.fatura || '', partilha:part});
+        await api('pagarPrestacao', {linhaDet:it.linha, data:v.data, modo:v.modo, conta:v.conta, cartao:v.cartao, fatura:v.fatura || '', partilha:part, refPart:part ? v.refPart : ''});
         toast((v.modo === 'conta' ? 'Prestação paga e lançada na conta.' : v.modo === 'cartao' ? 'Prestação lançada no cartão.' : 'Prestação marcada como paga.') + (part ? ' Também registada nas despesas partilhadas.' : ''), 'ok'); sincronizar();
       }});
   }).catch(falhou);
@@ -1794,7 +1982,8 @@ async function relMetas() {
         <div class="prog ${cl(r.progresso)}" style="height:10px"><i style="width:${Math.min(100, r.progresso)}%"></i></div>
         ${prev ? `<p class="muted" style="margin:10px 0 0">Previsão até ao fim do mês: <b class="${r.previsao.excede ? 'neg' : 'pos'}">${eur(r.previsao.previsaoFim)}</b> ${r.previsao.excede ? '(acima do orçamento)' : '(dentro do orçamento)'}.</p>` : ''}`
         : '<p class="muted" style="margin:0">Ainda não definiu um teto para o total de despesas deste mês.</p>'}
-      ${r.somaCategorias > 0 ? `<p class="muted mini" style="margin:8px 0 0">Soma dos orçamentos por categoria: ${eur(r.somaCategorias)}</p>` : ''}</div>`;
+      ${r.somaCategorias > 0 ? `<p class="muted mini" style="margin:8px 0 0">Soma dos orçamentos por categoria: ${eur(r.somaCategorias)}</p>` : ''}
+      <p class="muted mini" style="margin:8px 0 0">Mês de referência: <b>${MESES[getMes() - 1].toLowerCase()} de ${getAno()}</b> · cartões contados pela <b>${r.criterioMetas === 'compra' ? 'data da compra' : 'fatura'}</b>${S.admin || (S.perms && S.perms.DEFINICOES) ? ' (muda em Definições)' : ''}.</p></div>`;
     c.innerHTML = total + `<div class="filtros" style="justify-content:space-between;align-items:center"><p class="muted" style="margin:0;flex:1;min-width:220px">Se não definir um valor para este mês, usa-se o do mês anterior. Recebe um e-mail aos 50%, 80% e 100% do orçamento.</p>
       <button class="btn" id="btn-copiar-orc">Copiar orçamento do mês anterior</button><button class="btn" id="btn-teste-notif">${ico('ok')} Enviar e-mail de teste</button></div>
       <div class="card" style="padding:6px 8px"><div class="tabela-wrap"><table><thead><tr><th>Categoria</th><th class="dir-r">Orçamento</th><th class="dir-r">Realizado</th>${prev ? '<th class="dir-r">Previsão</th>' : ''}<th>Consumo</th><th></th></tr></thead><tbody>` +
@@ -1904,7 +2093,11 @@ function secNotificacoes(d) {
     <div class="campo"><label for="def-emails">E-mails</label><input id="def-emails" type="text" value="${esc(d.emails)}" placeholder="eu@exemplo.pt, parceiro@exemplo.pt"></div>
     <label class="check"><input type="checkbox" id="def-sem" ${d.resumoSemanal ? 'checked' : ''}> Resumo semanal por categoria (segundas-feiras)</label>
     <label class="check"><input type="checkbox" id="def-men" ${d.resumoMensal ? 'checked' : ''}> Resumo mensal por categoria (dia 1)</label>
-    <div class="campo"><label for="def-crit">Despesas de cartão contam em</label><select id="def-crit"><option value="fatura" ${d.criterioCartoes !== 'compra' ? 'selected' : ''}>Mês da fatura atribuída pelo banco (recomendado)</option><option value="compra" ${d.criterioCartoes === 'compra' ? 'selected' : ''}>Data da compra</option></select><p class="muted mini" style="margin:6px 0 0">Vale para o Painel, categorias, histórico, metas, relatórios e Visão anual.</p></div>
+    <div class="campo"><label for="def-crit">Despesas de cartão contam em</label><select id="def-crit"><option value="fatura" ${d.criterioCartoes !== 'compra' ? 'selected' : ''}>Mês da fatura atribuída pelo banco (recomendado)</option><option value="compra" ${d.criterioCartoes === 'compra' ? 'selected' : ''}>Data da compra</option></select><p class="muted mini" style="margin:6px 0 0">Vale para o Painel, categorias, histórico, relatórios e Visão anual.</p></div>
+    <div class="campo"><label for="def-crit-metas">Nas metas e orçamentos, as despesas de cartão contam em</label><select id="def-crit-metas"><option value="compra" ${d.criterioMetas === 'compra' ? 'selected' : ''}>Mês da compra (o que gastei neste mês)</option><option value="fatura" ${d.criterioMetas !== 'compra' ? 'selected' : ''}>Mês da fatura (o dinheiro que sai da conta neste mês)</option></select>
+      <p class="muted mini" style="margin:6px 0 0">Vale para as metas por categoria, o orçamento total do mês, os alertas por e-mail (50%, 80% e 100%) e o "Orçado vs. realizado".
+      <b>Mês da compra</b> é o indicado quando usa ao mesmo tempo um cartão carregado no início do mês (ex.: subsídio de refeição) e um cartão de crédito: as compras de novembro, nos dois cartões, contam no orçamento de novembro.
+      <b>Mês da fatura</b> é o indicado quando o orçamento é o dinheiro que sai da conta: uma compra de novembro no cartão de crédito conta em dezembro, quando a fatura é paga. As despesas de conta contam sempre na data em que foram feitas.</p></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" data-def="guardar-notif">Guardar</button><button class="btn" data-def="teste-alerta">E-mail de teste (alerta)</button>
       <button class="btn" data-def="teste-semanal">Teste do resumo semanal</button><button class="btn" data-def="teste-mensal">Teste do resumo mensal</button></div></div>`;
 }
@@ -1981,7 +2174,7 @@ async function acaoDef(cmd) {
   const [a, x, y] = cmd.split(':');
   try {
     if (a === 'guardar-notif') {
-      await api('salvarDefinicoes', {emails:$('#def-emails').value, resumoSemanal:$('#def-sem').checked, resumoMensal:$('#def-men').checked, criterioCartoes:$('#def-crit').value}); S.criterioAnual = null; toast('Definições guardadas.', 'ok'); sincronizar();
+      await api('salvarDefinicoes', {emails:$('#def-emails').value, resumoSemanal:$('#def-sem').checked, resumoMensal:$('#def-men').checked, criterioCartoes:$('#def-crit').value, criterioMetas:$('#def-crit-metas').value}); S.criterioAnual = null; toast('Definições guardadas.', 'ok'); sincronizar();
     } else if (a === 'teste-alerta') { const d = await api('enviarTesteNotificacao'); toast('E-mail de teste enviado para ' + d + '.', 'ok'); }
     else if (a === 'teste-semanal' || a === 'teste-mensal') { await api('enviarResumoTeste', a === 'teste-semanal' ? 'semanal' : 'mensal'); toast('Resumo de teste enviado.', 'ok'); }
     else if (a === 'guardar-prazos') { const o = {}; ['cc', 'ab', 'ba'].forEach(k => { o[k] = {dia:+$('#pz-' + k + '-d').value, mes:+$('#pz-' + k + '-m').value}; }); o.antes = +$('#pz-antes').value;
@@ -2152,19 +2345,21 @@ function renderPartilhadas() {
   const cc = r.contaConjuntaPago || {a:0, b:0}, ouro = r.liquido || 0, ac = r.acertado || 0;
   const ehPrest = x => !!String(x.parcela || '').trim();
   const idx = (l, f) => l.map((x, k) => ({...x, _i:k})).filter(f);
-  const compD = idx(d.compras, x => !ehPrest(x)), compP = idx(d.compras, ehPrest);
+  const compD = idx(d.compras, x => !ehPrest(x)), compP = idx(d.compras, ehPrest), naoCj = x => x.div !== 'Conta conjunta';
   const som = (l, k) => l.reduce((t, x) => t + (x[k] || 0), 0);
   const bloco = (cls, tit, sub, total, linhas) => `<div class="card bloco ${cls}"><div class="bl-t">${tit}</div><div class="bl-v">${eur(total)}</div><div class="muted mini bl-s">${sub}</div>${linhas.map(([a, b]) => `<div class="pc-l"><span>${a}</span><b>${b}</b></div>`).join('')}</div>`;
   const blocos = `<div class="grid blocos3">
-    ${bloco('b-casa', 'Casa', 'renda, água, energia, internet… (todos os meses)', r.casa, [['Receitas fixas', '− ' + eur(r.receitas)], ['A dividir pelos dois', eur(Math.max(0, r.casa - r.receitas))], ['Cada um envia à conta conjunta', eur(r.cadaUm)]])}
-    ${bloco('b-comp', 'Compras do dia a dia', 'supermercado, portagens, restaurantes…', som(compD, 'valor'), [[`Parte de ${esc(A)}`, eur(som(compD, 'parteA'))], [`Parte de ${esc(B)}`, eur(som(compD, 'parteB'))]])}
-    ${bloco('b-prest', 'Compras a prestações', 'prestações do mês, divididas entre os dois', som(compP, 'valor'), [[`Parte de ${esc(A)}`, eur(som(compP, 'parteA'))], [`Parte de ${esc(B)}`, eur(som(compP, 'parteB'))]])}</div>
+    ${bloco('b-casa', 'Casa', 'renda, água, energia, internet… (todos os meses)', r.casa + (r.conj || 0), [...(r.conj > 0.004 ? [['das quais compras da casa (reembolso a quem pagou)', eur(r.conj)]] : []), ['Receitas fixas', '− ' + eur(r.receitas)], ['A dividir pelos dois', eur(Math.max(0, r.casa + (r.conj || 0) - r.receitas))], ['Cada um envia à conta conjunta', eur(r.cadaUm)]])}
+    ${bloco('b-comp', 'Compras do dia a dia', 'supermercado, portagens, restaurantes…', som(compD.filter(naoCj), 'valor'), [[`Parte de ${esc(A)}`, eur(som(compD.filter(naoCj), 'parteA'))], [`Parte de ${esc(B)}`, eur(som(compD.filter(naoCj), 'parteB'))]])}
+    ${bloco('b-prest', 'Compras a prestações', 'prestações do mês, divididas entre os dois', som(compP.filter(naoCj), 'valor'), [[`Parte de ${esc(A)}`, eur(som(compP.filter(naoCj), 'parteA'))], [`Parte de ${esc(B)}`, eur(som(compP.filter(naoCj), 'parteB'))]])}</div>
     <p class="muted mini" style="margin:-6px 0 16px">Total das despesas partilhadas do mês: <b>${eur(r.totalDespesas)}</b> · receitas fixas: <b>${eur(r.receitas)}</b></p>`;
   const pz = d.prazos || {};
   const estadoLinha = x => x.falta > 0.004 ? `<span class="chip av">falta ${x.passa ? '' : 'receber '}${eur(x.falta)}</span>` : '<span class="chip ok">Certo</span>';
   const cartaoPessoa = (P, O, cor, cc_) => {                                  // ac > 0: o 2.º titular já passou ao 1.º
     const L = [];
     if (r.cadaUm > 0.004) L.push({t:'Enviar à conta conjunta', v:r.cadaUm, pago:cc_, prazo:pz.cc, passa:true});
+    const kP = P === A ? 'a' : 'b', cj = (r.conjPor || {})[kP] || 0;
+    if (cj > 0.004) L.push({t:'A receber da conta conjunta (compras da casa)', v:cj, pago:(r.conjPago || {})[kP] || 0, prazo:pz.cc, passa:false});
     if (Math.abs(ouro) >= 0.005) {
       const devo = (ouro > 0) === (P === B);                                  // quem está a dever nas compras
       const val = Math.abs(ouro), pago = (ouro > 0) ? ac : -ac;
@@ -2180,7 +2375,7 @@ function renderPartilhadas() {
     ${r.porCartao && r.porCartao.length ? `<p class="muted mini" style="margin:-4px 4px 16px">Compras por cartão: ${r.porCartao.map(x => `${esc(x.cartao)} ${eur(x.total)}`).join(' · ')}</p>` : ''}`;
   const tCasa = tabelaPart(d.casa, [{t:'Data', f:x => esc(x.data)}, {t:'Descrição', f:x => `<b>${esc(x.desc)}</b>${x.parcela ? ` <span class="muted mini">${esc(x.parcela)}</span>` : ''}`}, {t:'Categoria', f:x => esc(x.cat)}, {t:'Valor', f:x => eur(x.valor), dir:1}], 'Sem despesas gerais da casa neste mês.', 'casa', true);
   const tRec = tabelaPart(d.receitas, [{t:'Data', f:x => esc(x.data)}, {t:'Descrição', f:x => `<b>${esc(x.desc)}</b>`}, {t:'Quem passou', f:x => esc(x.pagou)}, {t:'Valor', f:x => eur(x.valor), dir:1}], 'Sem receitas fixas neste mês.', 'rec', true);
-  const colsComp = [{t:'Descrição', f:x => `<b>${esc(x.desc)}</b>${x.parcela ? ` <span class="muted mini">${esc(x.parcela)}</span>` : ''}${x.valor < 0 ? ' <span class="chip ok">Estorno</span>' : ''}`},
+  const colsComp = [{t:'Descrição', f:x => `<b>${esc(x.desc)}</b>${x.parcela ? ` <span class="muted mini">${esc(x.parcela)}</span>` : ''}${x.valor < 0 ? ' <span class="chip ok">Estorno</span>' : ''}${x.div === 'Conta conjunta' ? ` <span class="chip neu" title="A conta conjunta reembolsa ${esc(x.pagou)}">Casa · conta conjunta paga a ${esc(x.pagou)}</span>` : ''}`},
     {t:'Categoria', f:x => esc(x.cat)}, {t:'Valor', f:x => eur(x.valor), dir:1}];
   const tCompD = tabelaPart(compD, colsComp, 'Sem compras do dia a dia neste mês.', 'comp', true);
   const tCompP = tabelaPart(compP, colsComp, 'Sem compras a prestações neste mês.', 'comp', true);
@@ -2246,7 +2441,7 @@ async function formPartilhada(x, tipoIni) {
     {id:'cat', label:'Categoria', tipo:'select', opcoes:comAtual(cats.length ? cats : ['Outros'], x && x.cat), valor:x ? x.cat : ''},
     {id:'cartao', label:'Cartão', tipo:'select', opcoes:comAtual(cartoes, x && x.cartao), valor:x ? x.cartao : ''});
   if (admin) campos.push({id:'pagou', label:'Quem pagou', tipo:'select', opcoes:comAtual(o.titulares.concat(o.outros), x && x.pagou), valor:x ? x.pagou : ''});
-  campos.push({id:'div', label:'Como se divide', tipo:'select', opcoes:[{v:'Igual', t:'Dividir 50/50'}, {v:'100% ' + A, t:`Só ${A} deve (100% ${A})`}, {v:'100% ' + B, t:`Só ${B} deve (100% ${B})`}], valor:x ? x.div : 'Igual'},
+  campos.push({id:'div', label:'Como se divide', tipo:'select', opcoes:[{v:'Igual', t:'Dividir 50/50'}, {v:'100% ' + A, t:`Só ${A} deve (100% ${A})`}, {v:'100% ' + B, t:`Só ${B} deve (100% ${B})`}, {v:'Conta conjunta', t:'Coisas da casa: a conta conjunta reembolsa quem pagou'}], valor:x ? x.div : 'Igual'},
     {id:'ref', label:'Mês de referência (fatura)', tipo:'select', opcoes:refsDisponiveis(), valor:x ? x.ref : S.partRef},
     {id:'parcela', label:'Prestação (opcional, ex.: 3/9)', valor:x ? x.parcela : ''});
   if (!admin) campos.push({id:'nota', tipo:'info', html:`<span class="muted">Fica registado em seu nome (${esc(o.eu.pessoa)}) e só pode ser alterado por si.</span>`});
@@ -2284,7 +2479,7 @@ async function formAcerto() {
   const [A, B] = o.titulares, eu = o.eu.pessoa || A, outro = eu === A ? B : A;
   const de0 = S.admin && S.part && S.part.resumo.emAberto !== 0 ? (S.part.resumo.emAberto > 0 ? B : A) : eu;
   abrirForm({titulo:'Registar acerto', botao:'Registar', campos:[
-    {id:'tipo', label:'O que é', tipo:'select', opcoes:[{v:'Entre nós', t:`Acerto entre ${A} e ${B} (compras)`}, {v:'Conta conjunta', t:'Pagamento à conta conjunta'}], valor:'Entre nós'},
+    {id:'tipo', label:'O que é', tipo:'select', opcoes:[{v:'Entre nós', t:`Acerto entre ${A} e ${B} (compras)`}, {v:'Conta conjunta', t:'Pagamento à conta conjunta'}, {v:'Reembolso', t:'Reembolso da conta conjunta a um titular (compras da casa)'}], valor:'Entre nós'},
     {id:'de', label:'Quem pagou', tipo:'select', opcoes:o.titulares.concat(o.outros), valor:de0},
     {id:'para', label:'Quem recebeu', tipo:'select', opcoes:o.titulares, valor:de0 === A ? B : A},
     {id:'valor', tipo:'valor', obrigatorio:true},
@@ -2292,12 +2487,15 @@ async function formAcerto() {
     {id:'ref', label:'Mês de referência', tipo:'select', opcoes:refsDisponiveis(), valor:S.partRef},
     {id:'obs', label:'Notas (opcional)'}],
     aoAbrir: d => {
-      const ajustar = () => { const t = $('#f_tipo', d).value, pa = $('#f_para', d);
-        pa.innerHTML = opcHTML(t === 'Conta conjunta' ? ['Conta conjunta'] : o.titulares, ''); if (t !== 'Conta conjunta') pa.value = $('#f_de', d).value === A ? B : A; };
-      $('#f_tipo', d).onchange = ajustar; $('#f_de', d).onchange = ajustar; ajustar();
+      const de = $('#f_de', d), deOpc = o.titulares.concat(o.outros);
+      const ajustar = (mudouTipo) => { const t = $('#f_tipo', d).value, pa = $('#f_para', d);
+        if (mudouTipo === true) { de.innerHTML = opcHTML(t === 'Reembolso' ? ['Conta conjunta'] : deOpc, ''); if (t !== 'Reembolso') de.value = de0; }
+        pa.innerHTML = opcHTML(t === 'Conta conjunta' ? ['Conta conjunta'] : o.titulares, '');
+        if (t === 'Entre nós') pa.value = de.value === A ? B : A; else if (t === 'Reembolso') pa.value = eu; };
+      $('#f_tipo', d).onchange = () => ajustar(true); de.onchange = () => ajustar(false); ajustar(true);
     },
     onSubmit: async v => {
-      await api('salvarAcerto', {tipo:v.tipo, de:v.de, para:v.para, valor:parseFloat(v.valor) || 0, data:v.data, ref:v.ref, obs:v.obs || ''});
+      await api('salvarAcerto', {tipo:v.tipo === 'Reembolso' ? 'Conta conjunta' : v.tipo, de:v.de, para:v.para, valor:parseFloat(v.valor) || 0, data:v.data, ref:v.ref, obs:v.obs || ''});
       toast('Acerto registado.', 'ok'); carregarPartilhadas(v.ref); }});
 }
 
@@ -2830,7 +3028,8 @@ async function carregarConta() {
     if (id !== S.req.conta) return;
     S.conta = d;
     S.meu = d.meu || S.meu; pintarAvatar();
-    c.innerHTML = secContaPerfil(d) + secContaDados(d) + secContaSeg() + secContaNotif(d);
+    c.innerHTML = secContaPerfil(d) + secContaAparencia() + secContaDados(d) + secContaSeg() + secContaNotif(d);
+    $$('#conta-corpo [data-estilo]').forEach(b => b.onclick = () => { aplicarEstilo(b.dataset.estilo); $$('#conta-corpo .ap-op').forEach(x => x.classList.toggle('on', x === b)); if (S.token) carregarAba(S.aba); });
     pintarLock();
   } catch (e) { falhou(e); }
 }
@@ -3257,7 +3456,7 @@ $('#rel-voltar').onclick = () => { S.relAtual = null; desenharHubRelatorios(); $
 $('#mes-ant').onclick = () => mudarMes(-1);
 $('#mes-prox').onclick = () => mudarMes(1);
 $('#f-mes').onchange = mudouPeriodo; $('#f-ano').onchange = mudouPeriodo;
-$('#btn-atualizar').onclick = () => { S.opcoes = null; S.partOp = null; sincronizar(); };
+$('#btn-atualizar').onclick = () => { S.opcoes = null; S.partOp = null; S.frescoAte = Date.now() + 20000; sincronizar(); };   // pede dados frescos ao servidor (ignora a cache)
 $('#btn-tema').onclick = alternarTema;
 $('#btn-sair').onclick = sair;
 $('#user-box').onclick = e => { if (!e.target.closest('#btn-sair')) irPara('conta'); };
