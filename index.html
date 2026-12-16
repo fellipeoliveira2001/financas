@@ -7,30 +7,37 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Finanças">
-<meta name="theme-color" content="#4a148c">
+<meta name="apple-mobile-web-app-title" content="Prummo">
+<meta name="application-name" content="Prummo">
+<meta name="theme-color" content="#0A0B0D">
+<meta name="description" content="Prummo — as suas finanças pessoais em ordem.">
+<meta property="og:title" content="Prummo">
+<meta property="og:description" content="As suas finanças pessoais em ordem.">
+<meta property="og:image" content="prummo-partilha-1200x630.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script src="config.js"></script>
-<title>Performance Financial</title>
-<link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1rVv8WVC_c5TLpvfPQNJ-cDJx4TMG4L2B">
+<title>Prummo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
 <style>
 :root{
-  --bg:#f4f5fa;--bg-blur:rgba(244,245,250,.86);--surface:#fff;--surface-2:#f8f9fc;--text:#15171e;--muted:#6a7183;--border:#e4e7f0;
-  --primary:#7b1fa2;--primary-600:#6a1b9a;--primary-soft:#f4e9fa;--on-primary:#fff;
-  --success:#12a150;--success-soft:#e3f6ea;--danger:#d92d3f;--danger-soft:#fdeced;--warn:#c77700;--warn-soft:#fdf1da;
-  --sidebar:#0f1220;--sidebar-text:#9aa1b7;--sidebar-hover:#1a1e33;--shadow:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.06);
-  --shadow-lg:0 20px 45px rgba(16,24,40,.18);--radius:14px;
+  /* Paleta Prummo — modo claro (ver Guia da marca) */
+  --bg:#F5F5F2;--bg-blur:rgba(245,245,242,.86);--surface:#FFFFFF;--surface-2:#FAFAF8;--text:#0A0B0D;--muted:#5C6168;--border:#E4E2DC;
+  --primary:#A65A2E;--primary-600:#8E4C26;--primary-soft:#F6E9E0;--on-primary:#FFFFFF;
+  --success:#18774C;--success-soft:#E2F1E9;--danger:#C93A3A;--danger-soft:#FBE9E9;--warn:#9A6B00;--warn-soft:#F8EFD6;
+  --sidebar:#0A0B0D;--sidebar-text:#A9ADB3;--sidebar-hover:#15171B;--shadow:0 1px 2px rgba(10,11,13,.05),0 1px 3px rgba(10,11,13,.06);
+  --shadow-lg:0 20px 45px rgba(10,11,13,.18);--radius:14px;
 }
 :root[data-tema="escuro"]{
-  --bg:#0b0d15;--bg-blur:rgba(11,13,21,.86);--surface:#151826;--surface-2:#1b1f31;--text:#eceef6;--muted:#939ab0;--border:#262b40;
-  --primary:#c084fc;--primary-600:#b06af0;--primary-soft:#2b1d3f;--on-primary:#12091c;
-  --success:#34d27b;--success-soft:#123325;--danger:#ff6b7a;--danger-soft:#3a1a20;--warn:#f0a63a;--warn-soft:#3a2a10;
-  --sidebar:#080a11;--sidebar-hover:#151929;--shadow:0 1px 2px rgba(0,0,0,.4);--shadow-lg:0 20px 45px rgba(0,0,0,.6);
+  /* Paleta Prummo — modo escuro */
+  --bg:#0A0B0D;--bg-blur:rgba(10,11,13,.86);--surface:#15171B;--surface-2:#1B1E23;--text:#F5F5F2;--muted:#A9ADB3;--border:#22252B;
+  --primary:#C8794A;--primary-600:#B66A3E;--primary-soft:#2A1E17;--on-primary:#0A0B0D;
+  --success:#4CC38A;--success-soft:#12291F;--danger:#F07070;--danger-soft:#331A1A;--warn:#E5B44A;--warn-soft:#2E2512;
+  --sidebar:#08090B;--sidebar-hover:#15171B;--shadow:0 1px 2px rgba(0,0,0,.4);--shadow-lg:0 20px 45px rgba(0,0,0,.6);
 }
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -43,9 +50,9 @@ td.eur,td.dir-r{white-space:nowrap}
 [hidden]{display:none!important}
 
 /* ---------- login ---------- */
-#login{position:fixed;inset:0;display:grid;place-items:center;background:linear-gradient(135deg,#0f1220,#4a148c);z-index:200;padding:16px}
+#login{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(700px 480px at 50% 0,rgba(200,121,74,.18),transparent 65%),#0A0B0D;z-index:200;padding:16px}
 .login-card{background:var(--surface);padding:36px 32px;border-radius:20px;width:100%;max-width:390px;box-shadow:var(--shadow-lg);text-align:center}
-.login-card img{width:210px;max-width:100%;margin:0 auto 22px;display:block}
+.login-card .marca{width:210px;max-width:100%;height:auto;margin:0 auto 24px;display:block;color:var(--text)}
 .login-card input[type=text],.login-card input[type=password],.login-card input[type=url]{width:100%;padding:12px 14px;margin-bottom:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2);outline:none}
 .login-card input:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
 .check{display:flex;gap:8px;align-items:center;text-align:left;color:var(--muted);font-size:13px;margin:2px 0 18px;cursor:pointer}
@@ -54,9 +61,9 @@ td.eur,td.dir-r{white-space:nowrap}
 /* ---------- layout ---------- */
 .app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh;width:100%}
 .sidebar{position:sticky;top:0;height:100vh;background:var(--sidebar);display:flex;flex-direction:column;padding:22px 14px;gap:6px}
-.sidebar .logo{padding:2px 8px 18px;border-bottom:1px solid #232842;margin-bottom:10px;text-align:center}
-.sidebar .logo img{max-width:176px;filter:brightness(0) invert(1)}
-.btn-novo{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--primary);color:var(--on-primary);border:0;border-radius:12px;padding:12px;font-weight:700;cursor:pointer;margin-bottom:10px;box-shadow:0 6px 16px rgba(123,31,162,.35)}
+.sidebar .logo{padding:6px 8px 18px;border-bottom:1px solid #22252B;color:#F5F5F2;margin-bottom:10px;text-align:center}
+.sidebar .logo .marca{width:150px;max-width:100%;height:auto;display:block;margin:0 auto}
+.btn-novo{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--primary);color:var(--on-primary);border:0;border-radius:12px;padding:12px;font-weight:700;cursor:pointer;margin-bottom:10px;box-shadow:0 6px 16px rgba(200,121,74,.30)}
 .btn-novo:hover{background:var(--primary-600)}
 .nav{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:10px;color:var(--sidebar-text);font-weight:600;cursor:pointer;border:0;background:none;text-align:left;width:100%}
 .nav:hover,.nav.ativo{background:var(--sidebar-hover);color:#fff}
@@ -493,32 +500,33 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline-offset:0
 .ap-op:active{transform:scale(.98)}.ap-op.on{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
 .ap-prev{display:flex;gap:6px;width:100%;height:56px;padding:8px;border-radius:10px;margin-bottom:6px}
 .ap-prev i{flex:1;border-radius:7px}
-.ap-vidro{background:radial-gradient(120px 60px at 10% 0,#c4b5fd,transparent),radial-gradient(120px 60px at 100% 100%,#93c5fd,transparent),#eef0f7}
-.ap-vidro i{background:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.9);box-shadow:0 4px 10px rgba(60,30,140,.12)}
-.ap-classico{background:#f4f5fa}.ap-classico i{background:#fff;border:1px solid #e4e7f0}
+.ap-vidro{background:radial-gradient(120px 60px at 10% 0,#E0A47E,transparent),radial-gradient(120px 60px at 100% 100%,#E4E2DC,transparent),#F5F5F2}
+.ap-vidro i{background:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.9);box-shadow:0 4px 10px rgba(10,11,13,.12)}
+.ap-classico{background:#F5F5F2}.ap-classico i{background:#fff;border:1px solid #E4E2DC}
 :root[data-estilo="vidro"]{
-  --bg:#eef0f7;--bg-blur:rgba(246,247,252,.62);--surface:rgba(255,255,255,.66);--surface-2:rgba(255,255,255,.5);--border:rgba(255,255,255,.75);
-  --linha:rgba(60,60,90,.10);--text:#1d1d1f;--muted:#6e6e80;
-  --primary:#7c3aed;--primary-600:#6d28d9;--primary-soft:rgba(124,58,237,.12);
-  --success:#1fa45a;--danger:#e5384b;--warn:#d98a00;
-  --sidebar:rgba(20,17,36,.9);--sidebar-text:#b8b5cc;--sidebar-hover:rgba(255,255,255,.08);
-  --shadow:0 1px 1px rgba(255,255,255,.7) inset,0 8px 24px rgba(40,30,90,.08),0 1px 2px rgba(40,30,90,.06);
-  --shadow-lg:0 30px 60px rgba(30,20,70,.22);--radius:18px;
+  --bg:#F5F5F2;--bg-blur:rgba(246,247,252,.62);--surface:rgba(255,255,255,.66);--surface-2:rgba(255,255,255,.5);--border:rgba(255,255,255,.75);
+  --linha:rgba(10,11,13,.10);--text:#1d1d1f;--muted:#5C6168;
+  --primary:#A65A2E;--primary-600:#8E4C26;--primary-soft:rgba(166,90,46,.12);
+  --success:#18774C;--danger:#C93A3A;--warn:#9A6B00;
+  --sidebar:rgba(10,11,13,.92);--sidebar-text:#A9ADB3;--sidebar-hover:rgba(255,255,255,.08);
+  --shadow:0 1px 1px rgba(255,255,255,.7) inset,0 8px 24px rgba(10,11,13,.08),0 1px 2px rgba(10,11,13,.06);
+  --shadow-lg:0 30px 60px rgba(10,11,13,.22);--radius:18px;
   --vidro:blur(22px) saturate(180%);
 }
 :root[data-estilo="vidro"][data-tema="escuro"]{
-  --bg:#07070d;--bg-blur:rgba(14,13,24,.55);--surface:rgba(30,28,48,.55);--surface-2:rgba(255,255,255,.05);--border:rgba(255,255,255,.09);
-  --linha:rgba(255,255,255,.07);--text:#f5f5f7;--muted:#9d9ab3;
-  --primary:#a78bfa;--primary-600:#8b5cf6;--primary-soft:rgba(167,139,250,.16);--on-primary:#fff;
-  --sidebar:rgba(12,11,22,.6);--sidebar-hover:rgba(255,255,255,.07);
+  --bg:#0A0B0D;--bg-blur:rgba(10,11,13,.55);--surface:rgba(21,23,27,.55);--surface-2:rgba(255,255,255,.05);--border:rgba(255,255,255,.09);
+  --linha:rgba(255,255,255,.07);--text:#f5f5f7;--muted:#A9ADB3;
+  --primary:#C8794A;--primary-600:#B66A3E;--primary-soft:rgba(200,121,74,.16);--on-primary:#0A0B0D;
+  --success:#4CC38A;--danger:#F07070;--warn:#E5B44A;
+  --sidebar:rgba(10,11,13,.6);--sidebar-hover:rgba(255,255,255,.07);
   --shadow:0 1px 0 rgba(255,255,255,.06) inset,0 10px 30px rgba(0,0,0,.45);--shadow-lg:0 30px 70px rgba(0,0,0,.7);
 }
 /* fundo com luz difusa */
 :root[data-estilo="vidro"] body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Inter','Segoe UI',system-ui,sans-serif;letter-spacing:-.005em;
-  background:radial-gradient(900px 600px at 8% -10%,rgba(167,139,250,.35),transparent 60%),radial-gradient(800px 600px at 105% 10%,rgba(96,165,250,.28),transparent 60%),
-  radial-gradient(900px 700px at 60% 115%,rgba(244,114,182,.18),transparent 60%),var(--bg);background-attachment:fixed}
-:root[data-estilo="vidro"][data-tema="escuro"] body{background:radial-gradient(900px 600px at 8% -10%,rgba(124,58,237,.32),transparent 60%),radial-gradient(800px 600px at 105% 10%,rgba(37,99,235,.22),transparent 60%),
-  radial-gradient(900px 700px at 60% 115%,rgba(219,39,119,.14),transparent 60%),var(--bg);background-attachment:fixed}
+  background:radial-gradient(900px 600px at 8% -10%,rgba(200,121,74,.35),transparent 60%),radial-gradient(800px 600px at 105% 10%,rgba(169,173,179,.28),transparent 60%),
+  radial-gradient(900px 700px at 60% 115%,rgba(200,121,74,.08),transparent 60%),var(--bg);background-attachment:fixed}
+:root[data-estilo="vidro"][data-tema="escuro"] body{background:radial-gradient(900px 600px at 8% -10%,rgba(166,90,46,.32),transparent 60%),radial-gradient(800px 600px at 105% 10%,rgba(169,173,179,.08),transparent 60%),
+  radial-gradient(900px 700px at 60% 115%,rgba(200,121,74,.06),transparent 60%),var(--bg);background-attachment:fixed}
 /* superfícies de vidro */
 :root[data-estilo="vidro"] .card,:root[data-estilo="vidro"] .periodo,:root[data-estilo="vidro"] .user,:root[data-estilo="vidro"] .ib.solo,:root[data-estilo="vidro"] .abas,:root[data-estilo="vidro"] .seg{
   background:var(--surface);-webkit-backdrop-filter:var(--vidro);backdrop-filter:var(--vidro);border:1px solid var(--border);box-shadow:var(--shadow)}
@@ -528,7 +536,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline-offset:0
 :root[data-estilo="vidro"] .sidebar .logo{border-bottom-color:rgba(255,255,255,.08)}
 :root[data-estilo="vidro"] .nav{border-radius:10px;transition:background .15s,color .15s}
 :root[data-estilo="vidro"] .nav.ativo{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.06));box-shadow:0 1px 0 rgba(255,255,255,.12) inset;color:#fff}
-:root[data-estilo="vidro"] .nav.ativo .ico{color:#c4b5fd}
+:root[data-estilo="vidro"] .nav.ativo .ico{color:#E0A47E}
 /* linhas e tabelas mais leves */
 :root[data-estilo="vidro"] th{border-bottom-color:var(--linha);font-weight:600;letter-spacing:.06em}
 :root[data-estilo="vidro"] td,:root[data-estilo="vidro"] .leg,:root[data-estilo="vidro"] .pc-l,:root[data-estilo="vidro"] .card-h{border-color:var(--linha)}
@@ -542,10 +550,10 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline-offset:0
 :root[data-estilo="vidro"] .btn{border-radius:11px;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.62));border:1px solid rgba(0,0,0,.08);
   box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 1px 2px rgba(0,0,0,.08);color:var(--text);font-weight:600}
 :root[data-estilo="vidro"][data-tema="escuro"] .btn{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.05));border-color:rgba(255,255,255,.1);box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 1px 2px rgba(0,0,0,.4)}
-:root[data-estilo="vidro"] .btn:hover{border-color:rgba(124,58,237,.45)}
-:root[data-estilo="vidro"] .btn.pri,:root[data-estilo="vidro"] .btn-novo,:root[data-estilo="vidro"] .fab{background:linear-gradient(180deg,#9b6bff 0%,#7c3aed 55%,#6d28d9 100%);color:#fff;border:1px solid rgba(80,20,160,.55);
-  box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 6px 16px rgba(124,58,237,.35)}
-:root[data-estilo="vidro"] .btn.pri:hover,:root[data-estilo="vidro"] .btn-novo:hover{filter:brightness(1.06);background:linear-gradient(180deg,#9b6bff 0%,#7c3aed 55%,#6d28d9 100%)}
+:root[data-estilo="vidro"] .btn:hover{border-color:rgba(166,90,46,.45)}
+:root[data-estilo="vidro"] .btn.pri,:root[data-estilo="vidro"] .btn-novo,:root[data-estilo="vidro"] .fab{background:linear-gradient(180deg,#D68C5E 0%,#C8794A 55%,#A65A2E 100%);color:#fff;border:1px solid rgba(110,55,22,.55);
+  box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 6px 16px rgba(166,90,46,.35)}
+:root[data-estilo="vidro"] .btn.pri:hover,:root[data-estilo="vidro"] .btn-novo:hover{filter:brightness(1.06);background:linear-gradient(180deg,#D68C5E 0%,#C8794A 55%,#A65A2E 100%)}
 :root[data-estilo="vidro"] .btn.ok{background:linear-gradient(180deg,#34c76f,#1fa45a);border-color:rgba(10,90,40,.5);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.3) inset,0 6px 14px rgba(31,164,90,.3)}
 :root[data-estilo="vidro"] .btn-novo{border-radius:14px}
 :root[data-estilo="vidro"] .ib,:root[data-estilo="vidro"] .acao{border-radius:10px}
@@ -557,18 +565,18 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline-offset:0
 /* campos */
 :root[data-estilo="vidro"] .filtros input,:root[data-estilo="vidro"] .filtros select,:root[data-estilo="vidro"] .campo input,:root[data-estilo="vidro"] .campo select,:root[data-estilo="vidro"] .campo textarea,:root[data-estilo="vidro"] .fat-nav select{
   background:var(--surface-2);border:1px solid var(--linha);border-radius:11px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:border-color .15s,box-shadow .15s}
-:root[data-estilo="vidro"] .filtros input:focus,:root[data-estilo="vidro"] .campo input:focus,:root[data-estilo="vidro"] .campo select:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(124,58,237,.2)}
+:root[data-estilo="vidro"] .filtros input:focus,:root[data-estilo="vidro"] .campo input:focus,:root[data-estilo="vidro"] .campo select:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(166,90,46,.2)}
 :root[data-estilo="vidro"] select option{background:#fff;color:#1d1d1f}
-:root[data-estilo="vidro"][data-tema="escuro"] select option{background:#1e1c30;color:#f5f5f7}
+:root[data-estilo="vidro"][data-tema="escuro"] select option{background:#15171B;color:#f5f5f7}
 /* painel lateral (formulários) e sobreposição */
-:root[data-estilo="vidro"] .overlay{background:rgba(10,8,25,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+:root[data-estilo="vidro"] .overlay{background:rgba(10,11,13,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 :root[data-estilo="vidro"] .drawer{background:rgba(250,250,253,.78);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);border-left:1px solid var(--border);
   transition:transform .32s cubic-bezier(.2,.8,.2,1)}
-:root[data-estilo="vidro"][data-tema="escuro"] .drawer{background:rgba(22,20,36,.78)}
+:root[data-estilo="vidro"][data-tema="escuro"] .drawer{background:rgba(21,23,27,.78)}
 :root[data-estilo="vidro"] .drawer header,:root[data-estilo="vidro"] .drawer footer{border-color:var(--linha)}
 /* barras de progresso, chips, avisos */
 :root[data-estilo="vidro"] .prog{background:rgba(120,120,150,.15);border:0;height:8px}
-:root[data-estilo="vidro"] .prog>i{background:linear-gradient(90deg,#a78bfa,#7c3aed)}
+:root[data-estilo="vidro"] .prog>i{background:linear-gradient(90deg,#E0A47E,#C8794A)}
 :root[data-estilo="vidro"] .prog.ok>i{background:linear-gradient(90deg,#4ade80,#1fa45a)}
 :root[data-estilo="vidro"] .prog.av>i{background:linear-gradient(90deg,#fbbf24,#d98a00)}
 :root[data-estilo="vidro"] .prog.mau>i{background:linear-gradient(90deg,#fb7185,#e5384b)}
@@ -576,15 +584,15 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline-offset:0
 :root[data-estilo="vidro"] .toast{border-radius:14px;-webkit-backdrop-filter:var(--vidro);backdrop-filter:var(--vidro);background:rgba(29,29,31,.82);color:#fff}
 :root[data-estilo="vidro"] .toast.ok-t{background:rgba(31,164,90,.88)}:root[data-estilo="vidro"] .toast.erro-t{background:rgba(229,56,75,.9)}
 /* cartões clicáveis sobem ligeiramente */
-:root[data-estilo="vidro"] .rel-card:hover,:root[data-estilo="vidro"] .add-card:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(60,30,140,.14)}
-:root[data-estilo="vidro"] .add-card{border:1.5px dashed rgba(124,58,237,.35);background:rgba(255,255,255,.25)}
+:root[data-estilo="vidro"] .rel-card:hover,:root[data-estilo="vidro"] .add-card:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(10,11,13,.14)}
+:root[data-estilo="vidro"] .add-card{border:1.5px dashed rgba(166,90,46,.35);background:rgba(255,255,255,.25)}
 /* números com o peso do macOS */
 :root[data-estilo="vidro"] .kpi-v,:root[data-estilo="vidro"] .bl-v,:root[data-estilo="vidro"] .pc-v{font-weight:700;letter-spacing:-.03em}
 :root[data-estilo="vidro"] .kpi-t,:root[data-estilo="vidro"] .bl-t{font-weight:600;letter-spacing:.07em}
 /* login */
-:root[data-estilo="vidro"] #login{background:radial-gradient(700px 500px at 20% 10%,rgba(167,139,250,.55),transparent 60%),radial-gradient(700px 500px at 90% 90%,rgba(96,165,250,.45),transparent 60%),#0d0b1a}
+:root[data-estilo="vidro"] #login{background:radial-gradient(700px 500px at 20% 10%,rgba(200,121,74,.55),transparent 60%),radial-gradient(700px 500px at 90% 90%,rgba(169,173,179,.45),transparent 60%),#0A0B0D}
 :root[data-estilo="vidro"] .login-card{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);border:1px solid rgba(255,255,255,.6);border-radius:24px}
-:root[data-estilo="vidro"][data-tema="escuro"] .login-card{background:rgba(28,26,44,.7);border-color:rgba(255,255,255,.1)}
+:root[data-estilo="vidro"][data-tema="escuro"] .login-card{background:rgba(21,23,27,.7);border-color:rgba(255,255,255,.1)}
 /* telemóvel: barra de baixo em vidro, como no iOS */
 @media(max-width:900px){
   :root[data-estilo="vidro"] .bottom-nav{background:var(--bg-blur);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);border-top:1px solid var(--linha)}
@@ -647,7 +655,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline-offset:0
 <!-- LOGIN -->
 <div id="login">
   <div class="login-card">
-    <img src="https://lh3.googleusercontent.com/d/1OIQAMN2cUuVMErMSU5N6uXTV5DXLkMiN" alt="Performance Financial">
+    <svg class="marca" viewBox="0 24.5 416.4 73.0" role="img" aria-label="Prummo" xmlns="http://www.w3.org/2000/svg"><g transform="translate(-5.70 -16.28) scale(1.1)"><path d="M14 96 V56 A11.5 11.5 0 0 1 37 56 V96 M37 56 A11.5 11.5 0 0 1 60 56 V80 M60 56 A11.5 11.5 0 0 1 83 56 V96 M83 56 A11.5 11.5 0 0 1 106 56 V96" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="60" cy="92" r="6" fill="currentColor"/></g><g transform="translate(134.40 0)"><path d="M10 30 V92 M10 50 A20 20 0 1 1 50 50 A20 20 0 1 1 10 50 M64 70 V50 A20 20 0 0 1 84 30 M96 30 V54 A16 16 0 0 0 128 54 V30 M128 54 V70 M142 70 V40 A10 10 0 0 1 162 40 V70 M162 40 A10 10 0 0 1 182 40 V70 M182 40 A10 10 0 0 1 202 40 V70 M202 40 A10 10 0 0 1 222 40 V70 M254 30 A20 20 0 1 1 254 70 A20 20 0 1 1 254 30" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
     <input type="text" id="l-user" placeholder="Utilizador" autocomplete="username">
     <input type="password" id="l-pass" placeholder="Palavra-passe" autocomplete="current-password">
     <label class="check" style="margin-bottom:8px"><input type="checkbox" id="l-ver"> Mostrar palavra-passe</label>
@@ -670,10 +678,10 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline-offset:0
 <!-- APP -->
 <div class="app" id="app" hidden>
   <aside class="sidebar">
-    <div class="logo"><img src="https://lh3.googleusercontent.com/d/1OIQAMN2cUuVMErMSU5N6uXTV5DXLkMiN" alt="Performance Financial"></div>
+    <div class="logo"><svg class="marca" viewBox="0 24.5 416.4 73.0" role="img" aria-label="Prummo" xmlns="http://www.w3.org/2000/svg"><g transform="translate(-5.70 -16.28) scale(1.1)"><path d="M14 96 V56 A11.5 11.5 0 0 1 37 56 V96 M37 56 A11.5 11.5 0 0 1 60 56 V80 M60 56 A11.5 11.5 0 0 1 83 56 V96 M83 56 A11.5 11.5 0 0 1 106 56 V96" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="60" cy="92" r="6" fill="currentColor"/></g><g transform="translate(134.40 0)"><path d="M10 30 V92 M10 50 A20 20 0 1 1 50 50 A20 20 0 1 1 10 50 M64 70 V50 A20 20 0 0 1 84 30 M96 30 V54 A16 16 0 0 0 128 54 V30 M128 54 V70 M142 70 V40 A10 10 0 0 1 162 40 V70 M162 40 A10 10 0 0 1 182 40 V70 M182 40 A10 10 0 0 1 202 40 V70 M202 40 A10 10 0 0 1 222 40 V70 M254 30 A20 20 0 1 1 254 70 A20 20 0 1 1 254 30" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
     <button class="btn-novo" id="btn-novo" hidden><svg class="ico"><use href="#i-plus"/></svg> Novo lançamento</button>
     <div id="nav-main"></div>
-    <div class="rodape">Performance Financial</div>
+    <div class="rodape">Prummo</div>
   </aside>
 
   <div class="main">
@@ -781,7 +789,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline-offset:0
 <div class="overlay" id="overlay"></div>
 <aside class="drawer" id="drawer" aria-hidden="true"></aside>
 <div id="toasts"></div>
-<div id="bloqueio" role="dialog" aria-label="App bloqueada"><div class="bl-ico">🔒</div><h2 style="margin:0">Performance Financial</h2><p class="muted" style="margin:0">A app está bloqueada.</p>
+<div id="bloqueio" role="dialog" aria-label="App bloqueada"><div class="bl-ico">🔒</div><h2 style="margin:0">Prummo</h2><p class="muted" style="margin:0">A app está bloqueada.</p>
   <button class="btn pri" id="bl-btn">Desbloquear com Face ID</button><button class="btn" id="bl-senha">Entrar com a palavra-passe</button><p class="neg" id="bl-erro" style="min-height:20px;margin:0"></p></div>
 
 <script>
@@ -823,7 +831,7 @@ const norm = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ
 const ico = n => `<svg class="ico"><use href="#i-${n}"/></svg>`;
 const MESES = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
 const ABREV = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
-const PALETA = ['#7b1fa2','#16a34a','#f59e0b','#0ea5e9','#ef4444','#14b8a6','#ec4899','#6366f1','#84cc16','#f97316'];
+const PALETA = ['#C8794A','#16a34a','#f59e0b','#0ea5e9','#ef4444','#14b8a6','#ec4899','#64748b','#84cc16','#f97316'];
 const TIT = {dashboard:'Painel', contas:'Contas', movimentos:'Movimentos', cartoes:'Cartões de crédito', relatorios:'Relatórios', anual:'Visão anual', definicoes:'Definições', partilhadas:'Despesas partilhadas', objetivos:'Objetivos', perfil:'Perfil financeiro', fecho:'Fecho do mês', importar:'Importar', conta:'A minha conta'};
 const ABA_DESP = 'DESPESAS', ABA_REC = 'RECEITA', ABA_CART = 'REGISTOS CARTÃO DE CRÉDITO';
 
@@ -2090,7 +2098,7 @@ async function carregarDefinicoes() {
 
 function secNotificacoes(d) {
   return `<div class="card sec"><h3>Avisos por e-mail</h3><p class="sub-t">Alertas de metas, vencimentos e resumos. Pode indicar vários e-mails separados por vírgula.</p>
-    ${d.rotinasAtivas ? '' : '<div style="padding:10px 12px;border-radius:10px;background:var(--warn-soft);color:var(--text);margin-bottom:12px;font-size:13px">As rotinas automáticas ainda não estão ativas. Na folha de cálculo: menu <b>Performance Financial ▸ Ativar rotinas automáticas</b>.</div>'}
+    ${d.rotinasAtivas ? '' : '<div style="padding:10px 12px;border-radius:10px;background:var(--warn-soft);color:var(--text);margin-bottom:12px;font-size:13px">As rotinas automáticas ainda não estão ativas. Na folha de cálculo: menu <b>Prummo ▸ Ativar rotinas automáticas</b>.</div>'}
     <div class="campo"><label for="def-emails">E-mails</label><input id="def-emails" type="text" value="${esc(d.emails)}" placeholder="eu@exemplo.pt, parceiro@exemplo.pt"></div>
     <label class="check"><input type="checkbox" id="def-sem" ${d.resumoSemanal ? 'checked' : ''}> Resumo semanal por categoria (segundas-feiras)</label>
     <label class="check"><input type="checkbox" id="def-men" ${d.resumoMensal ? 'checked' : ''}> Resumo mensal por categoria (dia 1)</label>
@@ -2150,10 +2158,10 @@ function secContas() {
 }
 
 function secSeguranca(d) {
-  return `<div class="card sec"><h3>Segurança e cópias</h3><p class="sub-t">A palavra-passe é guardada cifrada. As cópias ficam na pasta "Performance Financial - Cópias de segurança" do seu Google Drive (mantêm-se as 8 mais recentes).</p>
+  return `<div class="card sec"><h3>Segurança e cópias</h3><p class="sub-t">A palavra-passe é guardada cifrada. As cópias ficam na pasta "Prummo - Cópias de segurança" do seu Google Drive (mantêm-se as 8 mais recentes).</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-def="backup">Fazer cópia de segurança agora</button></div>
     <p class="muted mini" style="margin:12px 0 0">A palavra-passe, o nome de utilizador e o Face ID de cada pessoa estão em <a href="#" data-aba="conta" style="color:var(--primary);font-weight:700">A minha conta</a>.</p>
-    <p class="muted mini" style="margin:10px 0 0">Cópia automática semanal: ${d.backupAtivo ? '<b class="pos">ativa</b> (domingos, 3h)' : '<b class="neg">não ativa</b> — menu Performance Financial ▸ Ativar rotinas automáticas'}.</p></div>`;
+    <p class="muted mini" style="margin:10px 0 0">Cópia automática semanal: ${d.backupAtivo ? '<b class="pos">ativa</b> (domingos, 3h)' : '<b class="neg">não ativa</b> — menu Prummo ▸ Ativar rotinas automáticas'}.</p></div>`;
 }
 
 function secQualidade(q) {
@@ -2372,7 +2380,7 @@ function renderPartilhadas() {
       <div class="pe-tot"><span class="muted mini">Ainda por passar</span><b class="${aPassar > 0.004 ? 'neg' : 'pos'}">${eur(aPassar)}</b>${aReceber > 0.004 ? `<span class="muted mini">e a receber ${eur(aReceber)}</span>` : ''}</div>
       ${L.length ? L.map(x => `<div class="pe-l"><div><b>${x.t}</b><div class="mini">${prazoHTML(x)}</div></div><div class="pe-v"><b class="eur">${eur(x.v)}</b>${estadoLinha(x)}<span class="muted mini">já ${x.passa ? 'passado' : 'recebido'} ${eur(Math.max(0, x.pago))}</span></div></div>`).join('') : '<div class="muted mini" style="padding:8px 0">Sem valores a passar neste mês.</div>'}</div>`;
   };
-  const resumoAc = `<div class="grid pessoas2">${cartaoPessoa(A, B, '#7c3aed', cc.a)}${cartaoPessoa(B, A, '#0891b2', cc.b)}</div>
+  const resumoAc = `<div class="grid pessoas2">${cartaoPessoa(A, B, '#C8794A', cc.a)}${cartaoPessoa(B, A, '#0891b2', cc.b)}</div>
     ${r.porCartao && r.porCartao.length ? `<p class="muted mini" style="margin:-4px 4px 16px">Compras por cartão: ${r.porCartao.map(x => `${esc(x.cartao)} ${eur(x.total)}`).join(' · ')}</p>` : ''}`;
   const tCasa = tabelaPart(d.casa, [{t:'Data', f:x => esc(x.data)}, {t:'Descrição', f:x => `<b>${esc(x.desc)}</b>${x.parcela ? ` <span class="muted mini">${esc(x.parcela)}</span>` : ''}`}, {t:'Categoria', f:x => esc(x.cat)}, {t:'Valor', f:x => eur(x.valor), dir:1}], 'Sem despesas gerais da casa neste mês.', 'casa', true);
   const tRec = tabelaPart(d.receitas, [{t:'Data', f:x => esc(x.data)}, {t:'Descrição', f:x => `<b>${esc(x.desc)}</b>`}, {t:'Quem passou', f:x => esc(x.pagou)}, {t:'Valor', f:x => eur(x.valor), dir:1}], 'Sem receitas fixas neste mês.', 'rec', true);
@@ -2388,7 +2396,7 @@ function renderPartilhadas() {
      <div class="card sec" style="--sc:#0d9488"><div class="card-h"><h3>Receitas fixas</h3></div>${tRec}</div>
      <div class="card sec" style="--sc:#16a34a"><div class="card-h"><h3>Compras do dia a dia</h3><span class="muted">${compD.length} ${pl(compD.length, 'compra', 'compras')} · ${eur(som(compD, 'valor'))}</span></div>${listaRecolhivel(compD.length, tCompD)}</div>
      <div class="card sec" style="--sc:#d97706"><div class="card-h"><h3>Compras a prestações</h3><span class="muted">${compP.length} ${pl(compP.length, 'prestação', 'prestações')} · ${eur(som(compP, 'valor'))}</span></div>${listaRecolhivel(compP.length, tCompP)}</div>
-     <div class="card sec" style="--sc:#7c3aed"><div class="card-h"><h3>Acertos e pagamentos</h3><span class="muted">transferências já feitas</span></div>${tAc}</div>
+     <div class="card sec" style="--sc:#C8794A"><div class="card-h"><h3>Acertos e pagamentos</h3><span class="muted">transferências já feitas</span></div>${tAc}</div>
      ${catPartilhadas(d, A, B)}`;
   desenharCatPart();
 }
@@ -2918,7 +2926,7 @@ const lockSuportado = () => !!(window.PublicKeyCredential && navigator.credentia
 async function lockDisponivel() { try { return lockSuportado() && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable(); } catch (e) { return false; } }
 async function lockAtivar() {
   const ch = crypto.getRandomValues(new Uint8Array(32)), uid = crypto.getRandomValues(new Uint8Array(16));
-  const cred = await navigator.credentials.create({publicKey:{challenge:ch, rp:{name:'Performance Financial', id:location.hostname}, user:{id:uid, name:S.usuario || 'utilizador', displayName:S.usuario || 'Utilizador'},
+  const cred = await navigator.credentials.create({publicKey:{challenge:ch, rp:{name:'Prummo', id:location.hostname}, user:{id:uid, name:S.usuario || 'utilizador', displayName:S.usuario || 'Utilizador'},
     pubKeyCredParams:[{type:'public-key', alg:-7}, {type:'public-key', alg:-257}], authenticatorSelection:{authenticatorAttachment:'platform', userVerification:'required', residentKey:'discouraged'}, timeout:60000, attestation:'none'}});
   gravarLocal(LOCK_K, b64u(cred.rawId));
   guardarToken(S.token);
@@ -3049,7 +3057,7 @@ function avatarGrande(m, usuario) {
 function secContaPerfil(d) {
   const m = d.meu || {}, campos = [m.foto, m.nome, m.profissao, m.cargo, m.local, m.meta], pct = Math.round(campos.filter(Boolean).length / campos.length * 100);
   const opc = (lista, v) => `<option value="">— escolher —</option>` + lista.map(x => `<option ${x === v ? 'selected' : ''}>${esc(x)}</option>`).join('');
-  return `<div class="card sec" style="--sc:#7c3aed"><h3>O meu perfil</h3>
+  return `<div class="card sec" style="--sc:#C8794A"><h3>O meu perfil</h3>
     <div class="pu-top">${avatarGrande(m, d.utilizador)}<div class="pu-t"><b>${esc(m.nome || d.utilizador)}</b>
       <span>${esc([m.profissao, m.cargo].filter(Boolean).join(' · ') || 'Indique a sua profissão')}</span><span class="muted mini">${esc(m.local || '')}</span></div></div>
     <div class="pu-comp"><span class="muted mini">Perfil ${pct}% completo</span><div class="prog ${pct >= 80 ? 'ok' : 'av'}"><i style="width:${pct}%"></i></div></div>
@@ -3142,7 +3150,7 @@ document.addEventListener('click', e => {
 
 /** Cada caixa ganha a cor do seu tema (receitas verde, despesas vermelho, cartões laranja…), para se distinguirem à primeira vista. */
 const CORES_TEMA = [[/receita/i, '#16a34a'], [/despesa|gasto/i, '#dc2626'], [/cart[aã]o|cartões|fatura/i, '#d97706'], [/d[ií]vida|presta/i, '#b45309'], [/objetivo|meta|or[cç]amento/i, '#0d9488'],
-  [/categoria/i, '#db2777'], [/balan[cç]o|fluxo|saldo|resumo/i, '#2563eb'], [/acerto|partilh/i, '#7c3aed'], [/seguran|c[oó]pia|registo|qualidade/i, '#64748b']];
+  [/categoria/i, '#db2777'], [/balan[cç]o|fluxo|saldo|resumo/i, '#2563eb'], [/acerto|partilh/i, '#C8794A'], [/seguran|c[oó]pia|registo|qualidade/i, '#64748b']];
 function colorirTitulos(raiz) {
   (raiz || document).querySelectorAll('.content .card h3').forEach(h => {
     const c = h.closest('.card'); if (!c || (c.style.getPropertyValue('--sc'))) return;
@@ -3173,7 +3181,7 @@ function pfCabecalho(d) {
   const sw = podeP && podeC ? `<div class="seg" role="tablist"><button class="seg-b ${S.perfilEsc === 'pessoal' ? 'on' : ''}" data-pf-esc="pessoal">Pessoal</button><button class="seg-b ${S.perfilEsc === 'casal' ? 'on' : ''}" data-pf-esc="casal">Casal</button></div>` : '';
   return `<div class="part-top">${sw}<span class="muted">${S.perfilEsc === 'casal' ? 'Despesas partilhadas do casal' : 'Os seus movimentos'}${d.periodo ? ` · ${esc(d.periodo.de)} a ${esc(d.periodo.ate)}` : ''}</span><span class="esp"></span>
     <button class="btn peq" data-pf-recarregar="1">${ico('refresh')} Atualizar</button></div>
-    <div class="card sec pf-plano" style="--sc:#7c3aed"><div class="card-h"><div><h3>O meu plano</h3><span class="muted">Escolha como a análise classifica os seus gastos e quanto sugere guardar.</span></div>
+    <div class="card sec pf-plano" style="--sc:#C8794A"><div class="card-h"><div><h3>O meu plano</h3><span class="muted">Escolha como a análise classifica os seus gastos e quanto sugere guardar.</span></div>
       <div class="seg"><button class="seg-b ${man ? '' : 'on'}" data-pf-modo="auto" aria-pressed="${!man}">Automático</button><button class="seg-b ${man ? 'on' : ''}" data-pf-modo="manual" aria-pressed="${man}">Manual</button></div></div>
       <p class="sub-t" style="margin:0">${man ? `<b>Plano manual ativo.</b> Poupar ${d.plano.poupancaPct}% · essencial até ${d.plano.essencialPct}% · flexível até ${d.plano.flexivelPct}%, com as suas classificações de categorias. A reserva de emergência continua em 3 meses.` : '<b>Plano automático.</b> Proposta fixa recomendada: 50% essencial, 30% flexível, 20% poupança (ajustada às suas dívidas) e reserva de 3 meses. As categorias são classificadas automaticamente.'}</p>
       ${man ? `<button class="btn peq" style="margin-top:10px" data-pf-edit="1">${ico('edit')} Editar o meu plano</button>` : ''}</div>`;
@@ -3237,7 +3245,7 @@ function pfReserva(d) {
 function pfCompromissos(d) {
   if (d.escopo === 'casal') {
     const a = d.acertos.emAberto;
-    return `<div class="card sec" style="--sc:#7c3aed"><div class="card-h"><h3>Acertos entre os dois</h3><span class="chip ${Math.abs(a) < 50 ? 'ok' : 'av'}">${Math.abs(a) < 50 ? 'Em dia' : 'Por acertar'}</span></div>
+    return `<div class="card sec" style="--sc:#C8794A"><div class="card-h"><h3>Acertos entre os dois</h3><span class="chip ${Math.abs(a) < 50 ? 'ok' : 'av'}">${Math.abs(a) < 50 ? 'Em dia' : 'Por acertar'}</span></div>
       <p class="sub-t" style="margin:0">${Math.abs(a) < 20 ? 'Não há diferenças relevantes por acertar.' : `Há <b>${eur(Math.abs(a))}</b> por acertar entre os dois. Veja os detalhes em Partilhadas.`}</p></div>`;
   }
   const c = d.compromissos;
@@ -3327,7 +3335,7 @@ async function carregarPatrimonioCard() {
     if (d.evolucao.length > 1) desenhar('pf-patr', 'pf-ch-patr', {type:'bar', data:{labels:d.evolucao.map(x => x.mes), datasets:[
       {type:'line', label:'Património líquido', data:d.evolucao.map(x => x.liquido), borderColor:'#2563eb', backgroundColor:'#2563eb', tension:.25, pointRadius:3, order:0},
       {label:'Contas e dinheiro', data:d.evolucao.map(x => x.liquidez), backgroundColor:'#16a34a', stack:'a'}, {label:'Poupança', data:d.evolucao.map(x => x.poupanca), backgroundColor:'#0d9488', stack:'a'},
-      {label:'Investimentos', data:d.evolucao.map(x => x.investimentos), backgroundColor:'#7c3aed', stack:'a'},
+      {label:'Investimentos', data:d.evolucao.map(x => x.investimentos), backgroundColor:'#C8794A', stack:'a'},
       {label:'Dívidas', data:d.evolucao.map(x => -x.dividas), backgroundColor:'#dc2626', stack:'a'}, {label:'Cartões', data:d.evolucao.map(x => -x.cartoes), backgroundColor:'#d97706', stack:'a'}]},
       options:{responsive:true, maintainAspectRatio:false, plugins:{legend:{position:'bottom', labels:{boxWidth:10}}, tooltip:{callbacks:{label:c => ` ${c.dataset.label}: ${eur(c.parsed.y)}`}}}, scales:{x:{stacked:true, grid:{display:false}}, y:{stacked:true, ticks:{callback:v => eur(v)}}}}});
   } catch (e) { if (el) el.innerHTML = ''; }
