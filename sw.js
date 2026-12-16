@@ -1,7 +1,7 @@
-/* Performance Financial · service worker: guarda o "esqueleto" da app para abrir depressa e mesmo sem rede.
+/* Prummo · service worker: guarda o "esqueleto" da app para abrir depressa e mesmo sem rede.
    Os dados (pedidos ao servidor) nunca são guardados. */
-const VERSAO = "pf-v12";
-const FICHEIROS = ["./", "index.html", "manifest.webmanifest", "config.js", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
+const VERSAO = "prummo-v13";
+const FICHEIROS = ["./", "index.html", "manifest.webmanifest", "config.js", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "icon-maskable-192.png", "icon-maskable-512.png", "favicon.svg", "favicon.ico"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(VERSAO).then(c => c.addAll(FICHEIROS)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSAO).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {
