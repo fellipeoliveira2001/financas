@@ -180,7 +180,7 @@ select option{background:var(--surface);color:var(--text)}
 .dialogo .caixa{background:var(--surface);border-radius:16px;padding:22px;width:100%;max-width:380px;box-shadow:var(--shadow-lg)}
 .dialogo h3{margin:0 0 6px}.dialogo p{margin:0 0 18px;color:var(--muted)}
 .dialogo .acoes{display:flex;gap:10px;justify-content:flex-end}
-.popover{position:fixed;z-index:80;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-lg);padding:6px;min-width:220px}
+.popover{position:fixed;z-index:130;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-lg);padding:6px;min-width:220px}
 .popover button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:11px 12px;border-radius:9px;cursor:pointer;font-weight:600;text-align:left}
 .popover button:hover{background:var(--surface-2)}
 #toasts{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:8px;z-index:150}
@@ -603,7 +603,12 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline-offset:0
 :root[data-estilo="vidro"] .bloco.b-casa{border-top-color:#3b82f6}:root[data-estilo="vidro"] .bloco.b-comp{border-top-color:#22c55e}:root[data-estilo="vidro"] .bloco.b-prest{border-top-color:#f59e0b}
 :root[data-estilo="vidro"] .valor-box input,:root[data-estilo="vidro"] .campo .valor-box input{background:transparent;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 :root[data-estilo="vidro"] .valor-box input::-webkit-inner-spin-button,:root[data-estilo="vidro"] .valor-box input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-@media (prefers-reduced-transparency:reduce){:root[data-estilo="vidro"]{--surface:#fff;--vidro:none}:root[data-estilo="vidro"][data-tema="escuro"]{--surface:#1b1930}}
+/* menus e caixas de confirmação: quase opacos, para se lerem bem por cima do conteúdo */
+:root[data-estilo="vidro"] .popover,:root[data-estilo="vidro"] .dialogo .caixa{background:rgba(255,255,255,.97);border:1px solid #E4E2DC;-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);box-shadow:0 18px 50px rgba(10,11,13,.22)}
+:root[data-estilo="vidro"][data-tema="escuro"] .popover,:root[data-estilo="vidro"][data-tema="escuro"] .dialogo .caixa{background:rgba(21,23,27,.97);border-color:#2A2D33;box-shadow:0 18px 50px rgba(0,0,0,.65)}
+:root[data-estilo="vidro"] .popover button:hover{background:rgba(166,90,46,.10)}
+:root[data-estilo="vidro"][data-tema="escuro"] .popover button:hover{background:rgba(200,121,74,.14)}
+@media (prefers-reduced-transparency:reduce){:root[data-estilo="vidro"]{--surface:#fff;--vidro:none}:root[data-estilo="vidro"][data-tema="escuro"]{--surface:#15171B}}
 
 #a-atualizar{position:fixed;top:14px;left:50%;transform:translate(-50%,-30px);opacity:0;pointer-events:none;z-index:160;display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;
   background:rgba(29,29,31,.82);color:#fff;font-size:12.5px;font-weight:600;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 8px 24px rgba(0,0,0,.18);transition:transform .25s cubic-bezier(.2,.8,.2,1),opacity .2s}
@@ -1015,14 +1020,14 @@ function fazerLogin() {
 
 function sessaoExpirou() {
   if (!S.token) return;
-  S.token = null; guardarToken('');
+  S.token = null; guardarToken(''); S.cacheAba = {};
   $('#app').hidden = true; $('#bottom-nav').hidden = true; $('#fab').hidden = true;
   fecharDrawer(); $('#login').hidden = false;
   $('#l-erro').textContent = 'A sessão expirou. Inicie sessão novamente.';
 }
 
 function sair() {
-  const t = S.token; S.token = null; guardarToken(''); try { localStorage.removeItem(LEMB_K); localStorage.removeItem('pf_token'); } catch (e) {} S.opcoes = null; S.part = null; S.partOp = null;
+  const t = S.token; S.token = null; guardarToken(''); try { localStorage.removeItem(LEMB_K); localStorage.removeItem('pf_token'); } catch (e) {} S.opcoes = null; S.part = null; S.partOp = null; S.cacheAba = {}; S.cartaoMemo = null;
   if (t) google.script.run.terminarSessao(t);
   $('#app').hidden = true; $('#bottom-nav').hidden = true; $('#fab').hidden = true;
   fecharDrawer(); $('#login').hidden = false; $('#l-erro').textContent = '';
@@ -1033,6 +1038,8 @@ function sair() {
  * =================================================================== */
 function irPara(aba) {
   if (!podeAba(aba) && aba !== 'partilhadas' && aba !== 'conta' && !(aba === 'importar' && S.perms.LANCAR)) aba = abaInicial();
+  const mesmoMenu = aba === S.aba;                                   // voltar a clicar no menu em que já está: abre do início
+  if (S.aba === 'cartoes' && !mesmoMenu) S.cartaoMemo = {sel:S.cartaoSel, ref:S.cartaoRef};
   S.aba = aba; S.cartaoSel = null; S.cartaoRef = null;
   if (aba === 'relatorios') S.relAtual = null;
   $$('.nav,.bottom-nav button').forEach(b => b.classList.toggle('ativo', b.dataset.aba === aba));
@@ -1040,12 +1047,21 @@ function irPara(aba) {
   $('#v-' + aba).classList.add('ativo');
   $('#titulo').textContent = TIT[aba];
   $('#periodo').hidden = ['relatorios', 'anual', 'definicoes', 'partilhadas', 'objetivos', 'perfil', 'fecho', 'importar', 'conta'].includes(aba);
-  /* já carregado há pouco, no mesmo mês e sem alterações entretanto: mostra de imediato, sem voltar a carregar */
+  /* Cada ecrã fica guardado depois de aberto. Ao voltar a ele, aparece logo como estava;
+     se entretanto houve alterações (ou passou mais de 1 minuto), atualiza por trás, sem "esqueleto" de carregamento. */
   const k = getAno() + '-' + getMes(), c = (S.cacheAba || (S.cacheAba = {}))[aba];
-  if (['dashboard', 'contas', 'movimentos', 'anual', 'partilhadas', 'perfil', 'objetivos', 'fecho'].includes(aba) && c && c.k === k && c.v === (S.versao || 0) && Date.now() - c.t < 300000) return;
+  if (ABAS_GUARDADAS.includes(aba) && c && c.k === k && !mesmoMenu) {
+    if (aba === 'cartoes' && S.cartaoMemo) { S.cartaoSel = S.cartaoMemo.sel; S.cartaoRef = S.cartaoMemo.ref; }   // volta ao cartão que estava aberto
+    if (c.v === (S.versao || 0) && Date.now() - c.t < 60000) return;
+    emFundo();
+  }
   carregarAba(aba);
   S.cacheAba[aba] = {k, v:S.versao || 0, t:Date.now()};
 }
+/** Ecrãs que ficam guardados ao mudar de menu (os outros têm formulários ou passos e abrem sempre do início). */
+const ABAS_GUARDADAS = ['dashboard', 'contas', 'movimentos', 'cartoes', 'anual', 'partilhadas', 'perfil', 'objetivos'];
+/** Marca todos os ecrãs como desatualizados: continuam visíveis e atualizam por trás quando se voltar a eles. */
+function desatualizarAbas() { Object.values(S.cacheAba || {}).forEach(c => { c.v = -1; }); }
 function carregarAba(aba) {
   if (aba === 'dashboard') return carregarDashboard();
   else if (aba === 'contas') return carregarContas();
@@ -1070,7 +1086,7 @@ function indicadorAtualizar(on) {
   const c = $('.content'); if (c) c.classList.toggle('a-atualizar', !!on);
 }
 function sincronizar(opc) {
-  S.cacheAba = {};
+  if (opc && opc.completo) S.cacheAba = {}; else desatualizarAbas();
   if (!(opc && opc.completo)) emFundo();
   if (S.cartaoSel) return carregarDetalheCartao();
   const p = carregarAba(S.aba);
@@ -2237,7 +2253,7 @@ function formSenha() {
       await api('alterarSenha', v.atual, v.nova); toast('Palavra-passe alterada.', 'ok'); }});
 }
 
-function depoisCategorias() { S.opcoes = null; S.cacheAba = {}; carregarDefinicoes(); }
+function depoisCategorias() { S.opcoes = null; desatualizarAbas(); carregarDefinicoes(); }
 function formSub(tab, g, sub) {
   const novaCat = !g, ren = !!sub;
   const campos = ren ? [{id:'nome', label:'Nome da subcategoria', valor:sub.nome, obrigatorio:true}]
@@ -2585,7 +2601,7 @@ document.addEventListener('click', e => {
   if (t.closest('[data-acnovo]')) return formAcerto();
   if ((b = t.closest('[data-ped]'))) { const [k, i] = b.dataset.ped.split(':'); return formPartilhada(S.partLista[k][+i]); }
   if ((b = t.closest('[data-pdel]'))) { const [k, i] = b.dataset.pdel.split(':'), x = S.partLista[k][+i];
-    return confirmar('Eliminar lançamento?', `"${x.desc}" de ${eur(Math.abs(x.valor))} será removido.`, 'Eliminar', true).then(ok => ok && api('excluirPartilhada', x.id).then(r => { S.frescoAte = Date.now() + 8000; S.cacheAba = {}; toast(r && r.jaApagada ? 'Este lançamento já tinha sido apagado na folha. Lista atualizada.' : 'Lançamento eliminado.', 'ok'); carregarPartilhadas(S.partRef); }).catch(falhou)); }
+    return confirmar('Eliminar lançamento?', `"${x.desc}" de ${eur(Math.abs(x.valor))} será removido.`, 'Eliminar', true).then(ok => ok && api('excluirPartilhada', x.id).then(r => { S.frescoAte = Date.now() + 8000; desatualizarAbas(); toast(r && r.jaApagada ? 'Este lançamento já tinha sido apagado na folha. Lista atualizada.' : 'Lançamento eliminado.', 'ok'); carregarPartilhadas(S.partRef); }).catch(falhou)); }
   if ((b = t.closest('[data-acdel]'))) { const x = S.part.acertos[+b.dataset.acdel];
     return confirmar('Eliminar acerto?', `${x.de} → ${x.para} · ${eur(x.valor)}`, 'Eliminar', true).then(ok => ok && api('excluirAcerto', x.id).then(() => { toast('Acerto eliminado.', 'ok'); carregarPartilhadas(S.partRef); }).catch(falhou)); }
   if (t.closest('#pm-ant') || t.closest('#pm-seg')) { const d = S.part, i = d.meses.findIndex(m => m.ref === d.ref) + (t.closest('#pm-ant') ? -1 : 1); if (d.meses[i]) carregarPartilhadas(d.meses[i].ref); }
@@ -2648,8 +2664,8 @@ function abrirBusca() {
 }
 function verTodosBusca(q) {
   $('#mv-global').checked = true; $('#mv-q').value = q; $('#mv-tipo').value = ''; $('#mv-cat').value = ''; $('#mv-conta').value = '';
+  if (S.cacheAba) delete S.cacheAba.movimentos;                     // filtros novos: carrega de novo
   if (S.aba === 'movimentos') carregarMovimentos(); else irPara('movimentos');
-  S.cacheAba = {};
 }
 async function correrBusca() {
   const q = $('#busca-q') ? $('#busca-q').value.trim() : '', res = $('#busca-res'), id = ++buscaReq;
@@ -2705,11 +2721,11 @@ function formObjetivo(o) {
     ...(o ? [{id:'arquivado', label:'Arquivar (esconde do painel)', tipo:'check', valor:o.arquivado}] : [])],
     onSubmit: async v => {
       await api('salvarObjetivo', {id:o ? o.id : '', nome:v.nome, emoji:v.emoji, alvo:parseFloat(v.alvo) || 0, prazo:v.prazo, arquivado:v.arquivado === 'sim'});
-      toast(o ? 'Objetivo atualizado.' : 'Objetivo criado.', 'ok'); S.cacheAba = {}; carregarObjetivos();
+      toast(o ? 'Objetivo atualizado.' : 'Objetivo criado.', 'ok'); desatualizarAbas(); carregarObjetivos();
     }});
   if (o) { const b = document.createElement('button'); b.className = 'btn peq'; b.style.cssText = 'margin-top:8px;color:var(--danger)'; b.textContent = 'Apagar este objetivo'; b.onclick = async () => {
     if (!await confirmar('Apagar objetivo?', `"${o.nome}" e todas as suas contribuições serão apagadas.`, 'Apagar', true)) return;
-    try { await api('excluirObjetivo', o.id); fecharDrawer(); toast('Objetivo apagado.', 'ok'); S.cacheAba = {}; carregarObjetivos(); } catch (e) { falhou(e); } };
+    try { await api('excluirObjetivo', o.id); fecharDrawer(); toast('Objetivo apagado.', 'ok'); desatualizarAbas(); carregarObjetivos(); } catch (e) { falhou(e); } };
     $('#drawer .corpo').appendChild(b); }
 }
 function formAporte(o, retirar) {
@@ -2720,7 +2736,7 @@ function formAporte(o, retirar) {
     onSubmit: async v => {
       const x = parseFloat(v.valor) || 0; if (!(x > 0)) throw new Error('Indique um valor maior que zero.');
       await api('registarAporte', {objetivo:o.id, data:v.data, valor:retirar ? -x : x, nota:v.nota});
-      toast(retirar ? 'Retirada registada.' : 'Valor guardado. 👏', 'ok'); S.cacheAba = {}; carregarObjetivos();
+      toast(retirar ? 'Retirada registada.' : 'Valor guardado. 👏', 'ok'); desatualizarAbas(); carregarObjetivos();
     }});
 }
 /** Cartão no Dashboard: só aparece se existir pelo menos um objetivo ativo. */
@@ -2910,7 +2926,7 @@ async function confirmarImportacao() {
   const b = $('#imp-ok'); b.disabled = true; b.textContent = 'A importar…';
   try {
     const r = await api('importarExtrato', IMP.conta, ls.map(l => ({data:l.data, desc:l.desc, valor:l.valor, categoria:IMP.cat[l.i] || ''})));
-    S.cacheAba = {}; toast(`Importado: ${r.despesas} despesas e ${r.receitas} receitas.`, 'ok');
+    desatualizarAbas(); toast(`Importado: ${r.despesas} despesas e ${r.receitas} receitas.`, 'ok');
     $('#imp-passo2').innerHTML = `<div class="card sec">${vazio('Importação concluída', `${r.despesas} despesas e ${r.receitas} receitas foram adicionadas.`)}<div style="text-align:center;margin-top:10px"><button class="btn pri" data-aba-ir="movimentos">Ver movimentos</button> <button class="btn" data-imp-novo="1">Importar outro ficheiro</button></div></div>`;
   } catch (e) { falhou(e); b.disabled = false; b.textContent = 'Importar ' + ls.length; }
 }
@@ -2970,7 +2986,7 @@ document.addEventListener('click', e => {
   if ((b = t.closest('[data-obj-ret]'))) return formAporte(S.obj.lista.find(o => o.id === b.dataset.objRet), true);
   if ((b = t.closest('[data-obj-ed]'))) return formObjetivo(S.obj.lista.find(o => o.id === b.dataset.objEd));
   if ((b = t.closest('[data-obj-delap]'))) return (async () => { if (!await confirmar('Apagar este registo?', 'O valor deixa de contar para o objetivo.', 'Apagar', true)) return;
-    try { await api('excluirAporte', b.dataset.objDelap); S.cacheAba = {}; carregarObjetivos(); } catch (er) { falhou(er); } })();
+    try { await api('excluirAporte', b.dataset.objDelap); desatualizarAbas(); carregarObjetivos(); } catch (er) { falhou(er); } })();
   if ((b = t.closest('#fe-ant'))) { const l = opcoesMesesFecho(), i = l.findIndex(x => x.v === $('#fe-a').value); if (i >= 0 && l[i + 1]) { $('#fe-b').value = l[i + 1].v; S.fecho.b = l[i + 1].v; carregarFecho(); } return; }
   if ((b = t.closest('#fe-mail'))) return (async () => { b.disabled = true; try { await api('enviarFechoMes', S.fecho.a, S.fecho.b); toast('Fecho enviado por e-mail.', 'ok'); } catch (er) { falhou(er); } b.disabled = false; })();
   if ((b = t.closest('#imp-analisar'))) return analisarImportacao();
@@ -3311,7 +3327,7 @@ async function abrirPropostaOrc() {
         $$('.pf-orc', d).forEach(i => { if ($(`.pf-ock[data-i="${i.dataset.i}"]`, d).checked) itens.push({categoria:p.itens[i.dataset.i].categoria, valor:parseFloat(i.value) || 0}); });
         if (!itens.length) throw new Error('Escolha pelo menos uma categoria.');
         const r = await api('aplicarPropostaOrcamento', {mes:p.mes, ano:p.ano, itens});
-        S.cacheAba = {}; toast(`${r.categorias} orçamentos aplicados (${eur(r.total)}). Veja-os em Relatórios > Metas.`, 'ok');
+        desatualizarAbas(); toast(`${r.categorias} orçamentos aplicados (${eur(r.total)}). Veja-os em Relatórios > Metas.`, 'ok');
       }});
   } catch (e) { falhou(e); }
 }
@@ -3357,7 +3373,7 @@ async function carregarSubscricoesCard() {
 document.addEventListener('click', async e => {
   const b = e.target.closest('#perfil-corpo [data-pf-sub],#perfil-corpo [data-pf-sub-todas]'); if (!b) return;
   const chaves = b.dataset.pfSub ? [b.dataset.pfSub] : JSON.parse($('#pf-subs').dataset.chaves || '[]');
-  try { const r = await api('criarRecorrentesDetetadas', chaves); S.cacheAba = {}; toast(r.criadas === 1 ? 'Recorrente criada. Passa a contar a partir da próxima cobrança.' : `${r.criadas} recorrentes criadas.`, 'ok'); carregarSubscricoesCard(); } catch (er) { falhou(er); }
+  try { const r = await api('criarRecorrentesDetetadas', chaves); desatualizarAbas(); toast(r.criadas === 1 ? 'Recorrente criada. Passa a contar a partir da próxima cobrança.' : `${r.criadas} recorrentes criadas.`, 'ok'); carregarSubscricoesCard(); } catch (er) { falhou(er); }
 });
 
 async function formPlanoPerfil() {
@@ -3395,7 +3411,7 @@ document.addEventListener('click', async e => {
   }
   if (t.closest('[data-pf-edit]')) return formPlanoPerfil();
   if (t.closest('[data-pf-reserva]')) {
-    try { const r = await api('criarObjetivoReserva'); S.cacheAba = {}; toast(r.criado ? 'Objetivo criado. Veja-o em Objetivos.' : 'Objetivo atualizado.', 'ok'); carregarPerfil(); } catch (er) { falhou(er); }
+    try { const r = await api('criarObjetivoReserva'); desatualizarAbas(); toast(r.criado ? 'Objetivo criado. Veja-o em Objetivos.' : 'Objetivo atualizado.', 'ok'); carregarPerfil(); } catch (er) { falhou(er); }
   }
 });
 
